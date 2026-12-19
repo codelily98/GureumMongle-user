@@ -4,9 +4,166 @@
 
 구름몽글 Starter로 **Spring Boot 기반 Maven 프로젝트**를 만들 수 있습니다. Eclipse 마법사나 명령줄에서 필요한 기능을 고르면 앱 소스, 설정, 테스트와 사용 안내가 함께 생성됩니다. 만들어진 프로젝트에서 업무에 맞게 코드를 수정하세요.
 
+[목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [설치](#처음-설치하기) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
+
+<!-- starter-selection -->
+## 목적별 추천 조합
+
+아래에서 만들려는 앱과 가장 가까운 행을 고르세요. Eclipse에서는 [모듈 표](#모듈별-기능과-자동-포함-관계)에서 ID에 해당하는 항목을 체크합니다. PowerShell에서는 쉼표로 구분한 ID를 `--modules "board,login-ui"`처럼 한 쌍의 따옴표 안에 넣습니다. DB와 요청 로그 저장소는 별도 항목입니다. **자동**은 명령줄에서 해당 옵션을 생략하는 뜻입니다.
+
+| 만들고 싶은 앱 | 모듈 ID | DB와 요청 로그 | 처음 확인할 기능 |
+| --- | --- | --- | --- |
+| 웹 없이 시작하는 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | 실행하면 초기화 후 종료. 웹 서버가 필요하면 `web` 추가 |
+| 로그인 없는 REST API | `web` | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
+| PostgreSQL을 쓰는 JSON API | `api` | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
+| 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
+| 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
+| 역할별 메뉴가 있는 관리자 앱 | `menu,login-ui` | 둘 다 자동 | 메뉴 등록과 역할별 노출·접근 설정 |
+| 첨부파일이 있는 사내 공지 게시판 | `board,login-ui` | 둘 다 자동 | 공지 등록, 첨부, 게시글·댓글 관리 |
+| 부서별 전자결재 | `approval,login-ui` | 둘 다 자동 | 조직·조회 범위 설정, 결재선 지정과 상신 |
+| 결재 후속 업무까지 추적하는 팀 포털 | `task,login-ui` | 둘 다 자동 | 업무 배정과 칸반, 일정, 대시보드 |
+| 여러 서버의 요청 로그를 한곳에서 조회 | `login-ui` | `--db postgresql --log-store db` | 관리자로 `/admin/logs.html`에서 요청 검색 |
+| 다국어·도움말까지 갖춘 업무 포털 | `help,login-ui` | 둘 다 자동 | `/help.html`에서 검색하고 `/help-admin.html`에서 발행 |
+
+### Starter가 만드는 프로젝트
+
+- **기본 구성** — Java 25와 Spring Boot를 사용하는 Maven 프로젝트입니다. `pom.xml`, `Application.java`, 설정 파일, 기동 테스트와 선택한 기능의 사용 안내를 생성합니다.
+- **선택 기능** — Eclipse 마법사와 `starter.cmd`는 같은 생성기를 사용합니다. 선택한 기능의 소스, 화면, SQL과 테스트가 앱에 들어갑니다. Spring Security는 `security`를 직접 고르거나 다른 모듈이 요구할 때 포함됩니다.
+- **공통 라이브러리** — MyBatis를 쓰는 앱에는 설치 버전의 `gureummongle-spring-boot-starter` 의존성도 추가됩니다. 생성한 앱은 설치 폴더 밖에서 수정하세요. 나중에 새 모듈이 필요하면 별도 이름으로 예제 앱을 만들어 필요한 변경을 옮기세요. 기존 앱에 자동으로 병합되지는 않습니다.
+
+### 마법사와 명령줄에서 같은 앱 만들기
+
+아래 두 방법은 같은 사내 게시판 앱을 만듭니다. **Eclipse와 PowerShell 중 한 가지**를 사용하세요. 같은 이름의 폴더가 있으면 생성이 중단됩니다.
+
+1. Eclipse에서 **File → New → Other… → GureumMongle → 구름몽글 Starter**를 엽니다.
+2. **프로젝트 이름**에 `team-board`, **기본 패키지**에 `kr.example.board`, **상위 폴더**에 `C:\work`를 입력합니다. 프로젝트 이름은 영문으로 시작하고 영문·숫자·하이픈·밑줄을 씁니다. 패키지는 각 부분을 영문 소문자로 시작하고 Java 예약어를 피하세요.
+3. **데이터베이스**와 **요청 로그 저장소**는 **자동**으로 두고 **공통 게시판 및 공지사항 관리**와 **로그인 화면**을 체크합니다. **Finish**를 누르면 `C:\work\team-board`를 만들고 Eclipse에 가져옵니다.
+
+PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `--output`은 프로젝트가 생길 상위 폴더입니다. 사용자용 설치 폴더 밖으로 지정하세요.
+
+```powershell
+.\starter.cmd --name team-board --package kr.example.board --modules "board,login-ui" --output "C:\work"
+.\build.cmd -f "C:\work\team-board\pom.xml" verify
+```
+
+`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션 방식에서 필수인 값은 `--name`과 `--package`입니다.
+
+빌드에서 **BUILD SUCCESS**가 보이면 [로그인과 포털 실행하기](#로그인과-포털-실행하기)의 안내에 따라 관리자 계정을 준비하고 `team-board`를 실행하세요.
+
+### 선택 범위를 정하는 법
+
+- **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`와 `file`을 가져옵니다. 두 모듈 모두 `audit` → `menu` → `admin-ui`가 필요하므로 회원 관리, 권한 검사, Grid와 DB도 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
+- **브라우저 로그인은 따로 고릅니다.** `security`는 로그인 API, `login-ui`는 로그인 화면과 인증, `admin-ui`는 회원·역할 관리 화면을 제공합니다. `admin-ui`나 업무 모듈만 선택하면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
+- **전체 기능을 시험할 때는** `help`에 네 모듈을 더하세요. `help`만 고르면 35개 중 31개를 포함합니다. 로그인 화면, Log4j2, S3, 유틸리티는 별도입니다. 전체 구성을 시험하려면 `--modules "help,login-ui,logging,file-s3,utils"`를 사용하세요. `all`이라는 모듈 ID는 없습니다.
+
+## DB와 요청 로그 고르기
+
+| 데이터베이스 | 선택 기준 | 생성 결과와 준비 사항 |
+| --- | --- | --- |
+| 자동 | 필요한 경우에만 DB 사용 | MyBatis가 포함되면 H2, 그 외에는 DB 없음 |
+| H2 · `--db h2` | 별도 DB 서버 없이 로컬 실습 | 회원 관리나 대용량 엑셀 작업이 있으면 `./data/`에 저장. 그 외에는 종료 시 사라지는 메모리 DB |
+| Oracle · `--db oracle` | 기존 Oracle 환경 | 기본 접속 대상 `localhost:1521/FREEPDB1` |
+| MySQL · `--db mysql` | 기존 MySQL 환경 | 기본 접속 대상 `localhost:3306/framework` |
+| PostgreSQL · `--db postgresql` | 기존 PostgreSQL 환경 | 기본 접속 대상 `localhost:5432/framework` |
+
+DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니다. 예를 들어 `login-ui`만 고르면 실행할 때마다 메모리에 계정을 만듭니다. 여기에 `--db h2`를 추가하면 계정과 역할을 파일 DB에 보관합니다. `grid`와 MyBatis를 함께 쓰면 대용량 엑셀 작업을 DB에 접수해 비동기로 처리할 수 있습니다.
+
+외부 DB는 서버와 빈 DB 또는 스키마를 먼저 준비하고, 실행 환경에 `DB_USERNAME`과 `DB_PASSWORD`를 지정하세요. 기본 주소가 다르면 `DB_URL`에 JDBC URL을 넣습니다. `verify`는 H2로 테스트하므로 실제 DB 연결은 앱을 실행해 확인하세요.
+
+| 필요한 기록 | 선택 방법 | 어디서 확인하나요? |
+| --- | --- | --- |
+| 앱 실행과 오류 로그 | `logging`을 선택하고 요청 로그는 자동 | Log4j2 콘솔·파일. `web`과 함께 쓰면 요청 ID, MyBatis와 함께 쓰면 개발 환경에서 SQL 진단 가능 |
+| 누가 로그인하고 메뉴를 사용했는지 | `audit` | 회원 DB에 남긴 활동 이력과 통계, `/admin/audit.html` |
+| 한 서버에서 요청별 소요 시간과 오류 추적 | 파일 · `--log-store file` | 서버별 Lucene 인덱스, `/admin/logs.html` |
+| 여러 서버의 요청을 같은 DB에서 조회 | DB · `--log-store db` | 업무 DB에 모은 요청 기록, `/admin/logs.html` |
+
+요청 로그 저장소를 직접 지정하면 `logging`과 `audit`, 회원·메뉴 관리까지 추가됩니다. **자동**은 두 모듈이 모두 포함된 경우에만 파일 방식을 사용합니다. `audit`이 없는 앱에서 일반 파일 로그만 필요하면 `logging`을 고르고 저장소는 자동으로 두세요. 첨부파일의 `file` 모듈과 요청 로그의 `--log-store file`은 서로 다른 설정입니다.
+
+## 모듈별 기능과 자동 포함 관계
+
+[API와 화면](#api와-화면-구성) · [인증과 관리자](#인증과-관리자-기능) · [업무와 협업](#업무-화면과-협업) · [운영과 외부 연동](#운영과-외부-연동) · [추가 설정](#선택-후-별도-준비가-필요한-기능)
+
+**자동 포함** 열은 각 모듈이 직접 요구하는 모듈입니다. 해당 행을 따라가면 함께 생성되는 기능을 모두 알 수 있습니다. 표의 **—**는 직접 요구하는 다른 모듈이 없다는 뜻입니다. 화면 경로는 실행한 앱의 기본 주소 `http://127.0.0.1:8080` 뒤에 붙이세요. 계정과 메뉴 권한에 따라 접근할 수 있는 화면이 달라집니다.
+
+### API와 화면 구성
+
+| ID | Eclipse 선택 항목 | 제공 기능 | 자동 포함 |
+| --- | --- | --- | --- |
+| `web` | 웹 API | Spring MVC, 요청값 검증, `GET /api/hello` | — |
+| `api` | 공통 API 응답 및 예외 처리 | JSON 응답 형식, 업무 오류 코드, API와 화면 예외 처리 분리 | `web` |
+| `mybatis` | 구름몽글 MyBatis | JDBC 연결, XML 매퍼, DB별 SQL과 날짜 조회 예제 | — |
+| `utils` | 구름몽글 유틸 | 날짜·JSON·자료형 변환, 숫자·연락처 서식, 개인정보 마스킹 | — |
+| `thymeleaf` | Thymeleaf | 서버에서 HTML 렌더링, 재사용할 화면 조각 | `web` |
+| `style` | 공통 스타일 (SCSS) | 반응형 레이아웃, 테마 변수, 표·폼·모달 스타일과 SCSS 빌드 | `web` |
+| `javascript` | 공통 JavaScript | Fetch 요청, 폼 검증, 모달·알림·확인창, 페이지 이동 | `web` |
+| `grid` | 공통 Grid | 표 정렬·페이징·행 선택·편집, 엑셀 업로드와 다운로드 | `javascript`, `style` |
+| `logging` | 로그 관리 (Log4j2) | 환경별 출력·보관 설정, 민감 정보 마스킹 | — |
+
+### 인증과 관리자 기능
+
+| ID | Eclipse 선택 항목 | 제공 기능과 화면 | 자동 포함 |
+| --- | --- | --- | --- |
+| `security` | 로그인 및 권한 관리 | Spring Security 세션 로그인, 역할과 업무 권한 검사. MyBatis와 함께 쓰면 DB 회원 API | `api` |
+| `login-ui` | 로그인 화면 | 로그인·로그아웃, `/login.html` | `security`, `thymeleaf`, `style`, `javascript` |
+| `admin-ui` | 관리자용 회원·권한 관리 화면 | 회원 검색·등록·수정과 역할 부여, `/admin/index.html` | `security`, `mybatis`, `thymeleaf`, `grid` |
+| `menu` | 메뉴 관리 | 메뉴 트리와 역할별 노출·접근·기능 권한, `/admin/menus.html`과 `/menus.html` | `admin-ui` |
+| `audit` | 접속 및 사용자 활동 이력 | 로그인·메뉴 접근·기능 사용 이력과 통계, `/admin/audit.html` | `menu` |
+
+### 업무 화면과 협업
+
+| ID | Eclipse 선택 항목 | 제공 기능과 화면 | 자동 포함 |
+| --- | --- | --- | --- |
+| `common-code` | 공통코드 관리 | 코드 그룹·상하위 코드·추가 속성, 폼과 Grid 선택값, `/common-codes.html` | `audit` |
+| `file` | 공통 파일 및 첨부파일 관리 | 자료실, 임시 업로드·문서 연결, 미리보기와 ZIP, 로컬·NAS 저장, `/files.html` | `audit` |
+| `file-s3` | S3 호환 파일 저장소 | 첨부파일을 Amazon S3 또는 호환 버킷에 보관 | `file` |
+| `board` | 공통 게시판 및 공지사항 관리 | 비밀글·댓글·첨부·상단 고정·예약 게시, `/board.html`과 `/notices.html` | `common-code`, `file` |
+| `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 게시판 알림, `/messages.html` | `board` |
+| `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치와 역할별 노출, `/dashboard.html`과 `/widgets.html` | `notification` |
+| `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `dashboard` |
+| `organization` | 공통 조직 및 부서 관리 | 회사·사업장·부서·팀, 주 소속·겸직, 부서별 공유, `/organization.html` | `calendar` |
+| `data-scope` | 공통 데이터 접근 권한 및 조회 범위 관리 | 본인·부서·하위 부서·전체 조회 범위, 역할 정책과 회원 예외, `/data-scope.html` | `organization` |
+| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope` |
+| `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval` |
+| `search` | 공통 통합검색 관리 | 원문 접근 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `task` |
+
+### 운영과 외부 연동
+
+| ID | Eclipse 선택 항목 | 제공 기능과 화면 | 자동 포함 |
+| --- | --- | --- | --- |
+| `scheduler` | 공통 배치 및 스케줄 관리 | 즉시·예약 실행, 처리 건수·이력, 재시도와 장시간 실행 알림, `/scheduler.html` | `search` |
+| `report` | 공통 통계 및 리포트 관리 | 업무·결재 통계, 기간·부서별 차트, 엑셀·PDF와 정기 리포트, `/reports.html` | `scheduler` |
+| `system-config` | 공통 시스템 환경설정 관리 | 전체·부서·개인 설정, 정책 변경 결재, 예약 적용과 복원, `/system-config.html` | `report` |
+| `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `system-config` |
+| `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `messaging` |
+| `integration` | 공통 API 및 외부 시스템 연계 관리 | 외부 API 호출, 송수신 웹훅, 정기 연계와 재처리, `/integrations.html` | `document` |
+| `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `integration` |
+| `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 계정별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `preference` |
+| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n` |
+
+### 선택 후 별도 준비가 필요한 기능
+
+- **업무 화면** — `grid`는 표를 만드는 도구입니다. `grid,mybatis`를 고르면 대용량 엑셀 작업을 위한 큐도 생성됩니다. 회원 관리 화면에서 엑셀 기능을 바로 써 보려면 `admin-ui,login-ui`를 고르세요.
+- **저장소** — `file`의 기본값은 로컬입니다. NAS는 마운트 경로를 지정합니다. `file-s3`를 추가해도 버킷을 사용하려면 `GM_FILES_STORAGE=s3`와 버킷·리전·접근 권한을 설정해야 합니다.
+- **발송** — 앱 안에서만 알리려면 `notification`을 선택하세요. `messaging`의 외부 발송은 기본적으로 꺼져 있습니다. 메일은 SMTP, 문자·알림톡은 SOLAPI 연결과 수신자의 연락처·채널 동의가 필요합니다.
+- **외부 API** — 내 앱의 JSON 응답을 통일하려면 `api`를 사용합니다. 다른 시스템과 데이터를 주고받는 `integration`은 서버에 허용 대상과 인증 방식을 등록한 뒤 `GM_INTEGRATION_ENABLED=true`로 켭니다.
+- **출력과 번역** — 한글 PDF에는 서버에서 사용할 수 있는 한글 글꼴이 필요합니다. `i18n`은 사전에 등록한 문구를 표시하며 사용자가 작성한 업무 본문은 자동 번역하지 않습니다.
+
+### 생성한 프로젝트에서 수정할 곳
+
+| 바꾸고 싶은 내용 | 프로젝트 안의 위치 |
+| --- | --- |
+| 실행 예제와 필요한 환경 변수 확인 | `README.md` |
+| 라이브러리 버전과 빌드 설정 | `pom.xml` |
+| 업무 처리 로직과 자동화 테스트 | `src/main/java`, `src/test` |
+| 서버 포트와 DB 설정 | `src/main/resources/application.properties` |
+| Thymeleaf 화면과 정적 리소스 | `src/main/resources/templates`, `src/main/resources/static` |
+| MyBatis SQL | `src/main/resources/mapper` |
+
+<!-- /starter-selection -->
+
 ## 처음 설치하기
 
-1. 위 링크에서 **`setup.bat` 한 파일**을 다운로드 폴더에 저장합니다. 코드가 화면에 보이면 링크를 우클릭해 **다른 이름으로 링크 저장**을 선택합니다. 파일 이름이 `setup.bat.txt`로 끝나지 않는지 확인하세요.
+1. [Windows용 setup.bat](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/setup.bat) 한 파일을 다운로드 폴더에 저장합니다. 코드가 화면에 보이면 링크를 우클릭해 **다른 이름으로 링크 저장**을 선택합니다. 파일 이름이 `setup.bat.txt`로 끝나지 않는지 확인하세요.
 2. 다운로드한 `setup.bat`을 더블클릭합니다. **Enter**를 누르면 기본 폴더 `%LOCALAPPDATA%\GureumMongle-user`에 설치합니다. 원하는 위치가 있으면 `D:\GM`처럼 새 폴더나 빈 폴더의 경로를 입력하세요.
 3. 설치 프로그램이 [최신 배포 정보](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/latest.json)에서 버전을 확인합니다. ZIP을 내려받아 SHA-256과 파일 목록을 검사하고 JDK와 Eclipse를 준비합니다.
 4. Eclipse가 열리면 **File → New → Other… → GureumMongle → 구름몽글 Starter**를 선택합니다. 업무 프로젝트는 `C:\work`처럼 설치 폴더 밖에 저장합니다.
@@ -39,26 +196,16 @@ Set-Location 'D:\GM'
 
 `C:\work\order-api`에 H2와 MyBatis를 사용하는 웹 API 앱이 생깁니다. 서버가 시작되면 브라우저에서 `http://127.0.0.1:8080/api/hello?name=Mongle`을 여세요. `안녕하세요, Mongle!`이 표시되면 성공입니다. 서버를 중지하려면 **Ctrl+C**를 누릅니다.
 
-### Spring Security를 사용하려면
+## 로그인과 포털 실행하기
 
-기본 프로젝트는 Spring Boot와 Maven을 사용합니다. **Spring Security는 로그인이나 권한 검사가 필요한 모듈을 선택할 때 포함됩니다.**
-
-| `--modules` 선택 | 생성 결과 |
-| --- | --- |
-| `web` | 로그인 없이 사용할 수 있는 인사 API |
-| `security` | Spring Security 세션 로그인 API, 역할과 권한 검사 |
-| `login-ui` | 로그인·로그아웃 화면과 `security` |
-| `help` | 도움말 및 사용자 매뉴얼, 메뉴 권한 관리, Spring Security 등 관련 기능 |
-| `help,login-ui` | 브라우저에서 로그인해 도움말을 사용하는 업무 포털 |
-
-예를 들어 다음 명령으로 도움말과 로그인 화면을 함께 만듭니다.
+처음부터 도움말과 로그인 화면이 있는 포털을 만들려면 설치 폴더에서 아래 명령을 실행하세요. 앞에서 `team-board`를 만들었다면 생성 단계는 건너뛰고 아래 실행 명령에서 `work-portal`을 `team-board`로 바꾸세요. 먼저 실행한 서버는 종료합니다.
 
 ```powershell
 .\starter.cmd --name work-portal --package kr.example.portal --modules "help,login-ui" --db h2 --output "C:\work"
 .\build.cmd -f "C:\work\work-portal\pom.xml" verify
 ```
 
-첫 실행 때 `admin` 계정에 사용할 비밀번호를 지정합니다. 기본 비밀번호는 없습니다. 8자 이상, UTF-8 기준 72바이트 이하로 입력하세요.
+첫 실행 전에 `admin` 계정에 사용할 비밀번호를 지정합니다. 기본 비밀번호는 없습니다. 8자 이상, UTF-8 기준 72바이트 이하로 입력하세요. Eclipse에서는 **Run Configurations → Environment**에서 `GM_ADMIN_PASSWORD`를 지정하고 `Application.java`를 실행합니다. 비밀번호를 소스나 공유 실행 설정에 저장하지 마세요.
 
 ```powershell
 $env:GM_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '최초 관리자 비밀번호' -AsSecureString)).Password
@@ -69,7 +216,9 @@ try {
 }
 ```
 
-브라우저에서 `http://127.0.0.1:8080/login.html`을 열고 `admin`으로 로그인한 뒤 `/help.html`을 엽니다. 기능별 설정은 생성한 앱의 `README.md`를 참고하세요.
+1. `http://127.0.0.1:8080/login.html`에서 `admin`으로 로그인합니다. DB에 계정이 이미 있으면 기존 비밀번호를 사용합니다. 환경 변수를 바꿔도 기존 비밀번호는 바뀌지 않습니다.
+2. 포털에서는 `/help.html`에서 도움말을 검색하고, `/help-admin.html`에서 문서를 편집해 보세요. 게시판 예제에서는 `/board.html`에 글을 등록하고 `/notices.html`에서 공지를 확인합니다.
+3. 서버는 **Ctrl+C**로 종료합니다. 일반 사용자도 필요하면 첫 실행 전에 `GM_USER_PASSWORD`로 `user` 계정을 만들거나 관리자 화면에서 회원을 등록하세요.
 
 ## 최신판으로 업데이트하기
 
