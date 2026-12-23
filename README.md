@@ -85,6 +85,19 @@ try {
 
 생성한 프로젝트의 `README.md`에서 **업종별 예제로 시작하기**를 찾으세요. 네 프로젝트를 따로 만드는 명령, 실습용 PDF 만들기, 신청·마감·취소 확인, 개발자가 기본 정원과 배경색을 바꾸는 방법이 있습니다. 담당자는 **접수 관리**에서 신청을 처리하고, **문의함**에서 일반 문의에 답합니다. 안내 메일은 담당자가 직접 보냅니다.
 
+#### 홈페이지 납품과 운영 실습
+
+Windows와 PostgreSQL로 배포하려면 아래 명령으로 전용 앱을 만듭니다. 이미 같은 이름이 있다면 다른 출력 폴더를 지정하세요. H2 실습용 DB는 그대로 유지됩니다.
+
+```powershell
+.\starter.cmd --name marun-site --package kr.example.marun --modules website,audit --db postgresql --output 'C:\work\source'
+```
+
+1. 생성한 앱의 `README.md`에서 **홈페이지 운영과 인계**를 엽니다. `ops/DEPLOY.md`에 따라 테스트를 통과한 JAR로 배포 폴더를 만드세요. 개발·검증·운영 DB는 서로 분리합니다.
+2. 서버의 별도 비공개 폴더에 접속 설정과 인증서를 둡니다. 새 DB를 처음 한 번만 준비합니다. HTTPS 실행 후 공개 화면과 비로그인 관리자 API 차단, 재시작 후 저장 내용을 확인하세요.
+3. `ops/BACKUP.md`를 보고 별도 빈 DB에 복구합니다. `OPERATOR.md`의 인계 항목을 채우고 홈페이지 담당자 전용 계정으로 공지·접수를 처리합니다.
+4. 설치본을 업데이트할 때는 `ops/PROJECT.json`의 선택 사항과 `ops/UPDATE.md`의 비교 명령을 사용하세요. 기존 프로젝트와 DB를 유지한 상태로 변경분을 검토할 수 있습니다.
+
 ### Starter가 만드는 프로젝트
 
 - **기본 구성** — Java 25와 Spring Boot를 사용하는 Maven 프로젝트입니다. `pom.xml`, `Application.java`, 설정 파일, 기동 테스트와 선택한 기능의 사용 안내를 생성합니다.
