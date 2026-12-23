@@ -14,12 +14,16 @@
 | 만들고 싶은 앱 | 모듈 ID | DB와 요청 로그 | 처음 확인할 기능 |
 | --- | --- | --- | --- |
 | [공개 홈페이지와 관리 화면](#홈페이지-만들고-수정하기) | `website` | 둘 다 자동 | 방문자는 회사소개·사업안내·공지사항 열람과 문의 접수, 관리자는 `/admin/website.html`에서 페이지·공지·문의 관리 |
+| 홈페이지에 메일 발송 코드 추가 | `website,mail` | 둘 다 자동 | `SmtpTransportTest`에서 실제 발송 없이 메일 제목과 본문 확인 |
+| DB와 웹 서버 없이 SMTP 메일 발송 | `mail` | 둘 다 자동 | `SmtpTransport.sendText`로 수신자 한 명에게 보낼 메일 작성 |
 | 웹 없이 시작하는 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | 실행하면 초기화 후 종료. 웹 서버가 필요하면 `web` 추가 |
 | 로그인 없는 REST API | `web` | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
 | PostgreSQL을 쓰는 JSON API | `api` | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
 | 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
 | 역할별 메뉴가 있는 관리자 앱 | `menu,login-ui` | 둘 다 자동 | 메뉴 등록과 역할별 노출·접근 설정 |
+| 다국어 관리자 앱 | `i18n,login-ui` | 둘 다 자동 | 브라우저별 언어 선택, `/i18n.html`에서 번역 사전 관리 |
+| 조직도와 부서 자료실 | `organization,login-ui` | 둘 다 자동 | `/organization.html`에서 소속 발령과 부서 자료 공유 |
 | 첨부파일이 있는 사내 공지 게시판 | `board,login-ui` | 둘 다 자동 | 공지 등록, 첨부, 게시글·댓글 관리 |
 | 부서별 전자결재 | `approval,login-ui` | 둘 다 자동 | 조직·조회 범위 설정, 결재선 지정과 상신 |
 | 결재 후속 업무까지 추적하는 팀 포털 | `task,login-ui` | 둘 다 자동 | 업무 배정과 칸반, 일정, 대시보드 |
@@ -36,7 +40,7 @@
 | 홈페이지에 길 안내를 추가하고 공개 범위 확인하기 | `website`의 홈페이지 관리와 공개 페이지 |
 | 관리자로만 읽을 수 있는 FAQ 발행하기 | `help`의 도움말 관리와 일반 회원 조회 |
 
-관리자에서 바꿀 수 있는 항목은 실습용 데이터로 먼저 확인하세요. 코드를 고칠 때는 앱의 `src`를 수정하고 **수정하고 검증하기**의 개별 테스트와 전체 검사를 차례대로 실행합니다. 설치본을 업데이트해도 기존 앱은 그대로입니다. 예전 앱은 별도 폴더에 같은 선택으로 새 앱을 생성하고 안내서와 코드 차이를 비교해 필요한 변경만 옮기세요.
+관리자에서 바꿀 수 있는 항목은 실습용 데이터로 먼저 확인하세요. 코드를 고칠 때는 앱의 `src`를 수정하고 **수정하고 검증하기**의 개별 테스트와 전체 검사를 차례대로 실행합니다. 설치본을 업데이트해도 기존 앱은 그대로입니다. 필요한 기능은 [기존 앱에 모듈 추가하기](#기존-앱에-모듈-추가하기)를 따라 반영하세요.
 
 ### 홈페이지 만들고 수정하기
 
@@ -106,7 +110,7 @@ Windows와 PostgreSQL로 배포하려면 아래 명령으로 전용 앱을 만�
 
 - **기본 구성** — Java 25와 Spring Boot를 사용하는 Maven 프로젝트입니다. `pom.xml`, `Application.java`, 설정 파일, 기동 테스트와 선택한 기능의 사용 안내를 생성합니다.
 - **선택 기능** — Eclipse 마법사와 `starter.cmd`는 같은 생성기를 사용합니다. 선택한 기능의 소스, 화면, SQL과 테스트가 앱에 들어갑니다. Spring Security는 `security`를 직접 고르거나 다른 모듈이 요구할 때 포함됩니다.
-- **공통 라이브러리** — MyBatis를 쓰는 앱에는 설치 버전의 `gureummongle-spring-boot-starter` 의존성도 추가됩니다. 생성한 앱은 설치 폴더 밖에서 수정하세요. 나중에 새 모듈이 필요하면 별도 이름으로 예제 앱을 만들어 필요한 변경을 옮기세요. 기존 앱에 자동으로 병합되지는 않습니다.
+- **공통 라이브러리** — MyBatis를 쓰는 앱에는 설치 버전의 `gureummongle-spring-boot-starter` 의존성도 추가됩니다. 생성한 앱은 설치 폴더 밖에서 수정하세요.
 
 ### 마법사와 명령줄에서 같은 앱 만들기
 
@@ -123,15 +127,38 @@ PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `-
 .\build.cmd -f "C:\work\team-board\pom.xml" verify
 ```
 
-`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션 방식에서 필수인 값은 `--name`과 `--package`입니다.
+`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd --plan --modules "website,mail"`로 생성 전에 자동 포함 모듈과 DB, 요청 로그 저장소를 볼 수 있습니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션을 지정해 새 앱을 생성할 때는 `--name`과 `--package`가 필요합니다.
 
 빌드에서 **BUILD SUCCESS**가 보이면 [로그인과 포털 실행하기](#로그인과-포털-실행하기)의 안내에 따라 관리자 계정을 준비하고 `team-board`를 실행하세요.
+
+### 기존 앱에 모듈 추가하기
+
+앞에서 만든 `company-site`에 SMTP 메일 발송을 추가해 봅니다. 설치 폴더에서 PowerShell을 열고 개발 프로젝트를 지정하세요. 새 프로젝트의 `ops/PROJECT.json`에는 생성 옵션이, `ops/BASELINE.sha256`에는 생성 파일별 기준값이 들어 있습니다. 두 파일 모두 소스와 함께 보관하세요.
+
+```powershell
+$app = 'C:\work\company-site'
+.\starter.cmd --project "$app" --add mail --dry-run
+```
+
+미리보기는 프로젝트를 변경하지 않습니다. **`--add`는 현재 설치본의 업데이트도 함께 반영합니다.** 추가할 파일과 변경·제거할 파일, 자동 포함 모듈을 확인하세요. 기존 소스와 충돌이 있으면 적용이 중단됩니다. 이전 설치본으로 만든 앱에 기준값이 없거나 충돌한 파일을 비교해야 한다면 설치 폴더의 `starter\README.md`에서 기존 앱을 업데이트하는 방법을 먼저 확인하세요.
+
+변경을 적용하려면 실행 중인 앱을 종료하고 아래 명령을 한 줄씩 실행하세요. 첫 명령이 성공한 뒤 두 번째 명령으로 테스트합니다.
+
+```powershell
+.\starter.cmd --project "$app" --add mail
+.\build.cmd -f "$app\pom.xml" verify
+```
+
+변경 전 파일은 프로젝트 옆에 백업되며 경로가 출력됩니다. 테스트에서 `SmtpTransportTest`가 통과하는지 확인하세요. 메일은 기본적으로 꺼져 있습니다. 생성된 앱의 `README.md`에서 **SMTP 메일 발송**을 찾아 설정과 호출 예시를 확인하세요.
+
+모듈 추가 없이 설치본과의 차이만 확인할 때는 `.\starter.cmd --project "$app" --status`를 사용하세요. 검토한 변경을 적용하려면 `--status`를 `--upgrade`로 바꿉니다. SQL 변경이 있으면 운영에 적용하기 전에 별도의 테스트 DB로 검증하세요.
 
 ### 선택 범위를 정하는 법
 
 - **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`, `file`, `editor`를 가져옵니다. 공통코드와 첨부파일에 모두 필요한 `audit` → `menu` → `admin-ui`는 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
 - **로그인 화면이 필요한지 확인하세요.** `website`에는 `login-ui`가 포함됩니다. `admin-ui`나 `board`만 고르면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
-- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils"`를 사용하세요. `help`가 37개 중 32개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
+- **새 프로젝트에서 예전 구성을 유지하려면** 조직이나 조회 범위에 일정·위젯·메시지·게시판이 필요할 때 `organization,calendar` 또는 `data-scope,calendar`를 선택하세요. 계정별 언어 설정까지 사용하려면 `i18n,preference`를 선택합니다. `approval`, `messaging`, `help`는 기존 연동이 자동으로 포함됩니다.
+- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils"`를 사용하세요. `help`가 38개 중 33개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
 
 ## DB와 요청 로그 고르기
 
@@ -199,9 +226,9 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 게시판 알림, `/messages.html` | `board`, `editor` |
 | `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치와 역할별 노출, `/dashboard.html`과 `/widgets.html` | `notification`, `editor` |
 | `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `dashboard`, `editor` |
-| `organization` | 공통 조직 및 부서 관리 | 회사·사업장·부서·팀, 주 소속·겸직, 부서별 공유, `/organization.html` | `calendar` |
+| `organization` | 공통 조직 및 부서 관리 | 회사·사업장·부서·팀, 주 소속·겸직, 부서 자료실과 선택한 업무의 부서별 공유, `/organization.html` | `common-code`, `file` |
 | `data-scope` | 공통 데이터 접근 권한 및 조회 범위 관리 | 본인·부서·하위 부서·전체 조회 범위, 역할 정책과 회원 예외, `/data-scope.html` | `organization` |
-| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `editor` |
+| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `calendar`, `editor` |
 | `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval`, `editor` |
 | `search` | 공통 통합검색 관리 | 원문 접근 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `task` |
 
@@ -212,20 +239,21 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `scheduler` | 공통 배치 및 스케줄 관리 | 즉시·예약 실행, 처리 건수·이력, 재시도와 장시간 실행 알림, `/scheduler.html` | `search` |
 | `report` | 공통 통계 및 리포트 관리 | 업무·결재 통계, 기간·부서별 차트, 엑셀·PDF와 정기 리포트, `/reports.html` | `scheduler` |
 | `system-config` | 공통 시스템 환경설정 관리 | 전체·부서·개인 설정, 정책 변경 결재, 예약 적용과 복원, `/system-config.html` | `report` |
-| `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `system-config` |
+| `mail` | SMTP 메일 발송 | 텍스트·HTML과 첨부파일을 수신자 한 명에게 직접 발송 | — |
+| `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `system-config`, `mail` |
 | `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `messaging`, `editor` |
 | `integration` | 공통 API 및 외부 시스템 연계 관리 | 외부 API 호출, 송수신 웹훅, 정기 연계와 재처리, `/integrations.html` | `document` |
 | `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `integration` |
-| `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 계정별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `preference` |
-| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `editor` |
+| `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 브라우저별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `menu` |
+| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `preference`, `editor` |
 
 ### 선택 후 별도 준비가 필요한 기능
 
 - **업무 화면** — `grid`는 표를 만드는 도구입니다. `grid,mybatis`를 고르면 대용량 엑셀 작업을 위한 큐도 생성됩니다. 회원 관리 화면에서 엑셀 기능을 바로 써 보려면 `admin-ui,login-ui`를 고르세요.
 - **저장소** — `file`의 기본값은 로컬입니다. NAS는 마운트 경로를 지정합니다. `file-s3`를 추가해도 버킷을 사용하려면 `GM_FILES_STORAGE=s3`와 버킷·리전·접근 권한을 설정해야 합니다.
-- **발송** — 앱 안에서만 알리려면 `notification`을 선택하세요. `messaging`의 외부 발송은 기본적으로 꺼져 있습니다. 메일은 SMTP, 문자·알림톡은 SOLAPI 연결과 수신자의 연락처·채널 동의가 필요합니다.
+- **발송** — 앱 내 알림은 `notification`, 코드에서 직접 보낼 메일은 `mail`, 수신 설정·예약·재처리가 필요하면 `messaging`을 선택하세요. 외부 발송은 기본적으로 꺼져 있습니다. `website,mail`을 선택하면 메일 발송 함수를 사용할 수 있습니다. 문의 접수나 상태 변경 시 자동 발송하려면 업무 코드에서 직접 호출하세요. `messaging`에서는 SMTP 또는 SOLAPI 연결과 수신자의 연락처·채널 동의가 필요합니다.
 - **외부 API** — 내 앱의 JSON 응답을 통일하려면 `api`를 사용합니다. 다른 시스템과 데이터를 주고받는 `integration`은 서버에 허용 대상과 인증 방식을 등록한 뒤 `GM_INTEGRATION_ENABLED=true`로 켭니다.
-- **출력과 번역** — 한글 PDF에는 서버에서 사용할 수 있는 한글 글꼴이 필요합니다. `i18n`은 사전에 등록한 문구를 표시하며 사용자가 작성한 업무 본문은 자동 번역하지 않습니다.
+- **출력과 번역** — 한글 PDF에는 서버에서 사용할 수 있는 한글 글꼴이 필요합니다. `i18n`은 브라우저 쿠키에 언어를 저장합니다. `preference`를 함께 선택하면 로그인한 계정의 언어 설정이 우선합니다. 사전에 등록한 문구를 표시하며 사용자가 작성한 업무 본문은 자동 번역하지 않습니다.
 
 ### 생성한 프로젝트에서 수정할 곳
 
