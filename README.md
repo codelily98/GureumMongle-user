@@ -4,7 +4,7 @@
 
 구름몽글 Starter로 **Spring Boot 기반 Maven 프로젝트**를 만들 수 있습니다. Eclipse 마법사나 명령줄에서 필요한 기능을 고르면 앱 소스, 설정, 테스트와 사용 안내가 함께 생성됩니다. 만들어진 프로젝트에서 업무에 맞게 코드를 수정하세요.
 
-[목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [설치](#처음-설치하기) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
+[설치](#처음-설치하기) · [홈페이지 만들기](#홈페이지-만들고-수정하기) · [목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
 
 <!-- starter-selection -->
 ## 목적별 추천 조합
@@ -13,6 +13,7 @@
 
 | 만들고 싶은 앱 | 모듈 ID | DB와 요청 로그 | 처음 확인할 기능 |
 | --- | --- | --- | --- |
+| [공개 홈페이지와 관리 화면](#홈페이지-만들고-수정하기) | `website` | 둘 다 자동 | 방문자는 `/`에서 홈페이지 열람, 관리자는 `/admin/website.html`에서 메뉴·본문·레이아웃 변경 |
 | 웹 없이 시작하는 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | 실행하면 초기화 후 종료. 웹 서버가 필요하면 `web` 추가 |
 | 로그인 없는 REST API | `web` | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
 | PostgreSQL을 쓰는 JSON API | `api` | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
@@ -24,6 +25,35 @@
 | 결재 후속 업무까지 추적하는 팀 포털 | `task,login-ui` | 둘 다 자동 | 업무 배정과 칸반, 일정, 대시보드 |
 | 여러 서버의 요청 로그를 한곳에서 조회 | `login-ui` | `--db postgresql --log-store db` | 관리자로 `/admin/logs.html`에서 요청 검색 |
 | 다국어·도움말까지 갖춘 업무 포털 | `help,login-ui` | 둘 다 자동 | `/help.html`에서 검색하고 `/help-admin.html`에서 발행 |
+
+### 홈페이지 만들고 수정하기
+
+설치 폴더에서 PowerShell을 열고 아래 명령을 차례로 실행하세요. `website`를 선택하면 로그인 화면과 회원 관리가 포함되고, 홈페이지 내용과 계정은 H2 데이터베이스 파일에 저장됩니다.
+
+```powershell
+.\starter.cmd --name company-site --package kr.example.company --modules website --output "C:\work"
+.\build.cmd -f "C:\work\company-site\pom.xml" verify
+```
+
+Eclipse로 생성하려면 **구름몽글 Starter**에서 이름 `company-site`, 패키지 `kr.example.company`, 상위 폴더 `C:\work`를 입력하고 **홈페이지 및 콘텐츠 관리**만 선택하세요. 이미 생성했다면 위의 두 번째 명령부터 실행합니다.
+
+**BUILD SUCCESS**를 확인한 뒤 같은 창에서 다음 명령을 실행합니다. 첫 실행 때 등록할 `admin` 계정의 비밀번호는 8자 이상, UTF-8 기준 72바이트 이하로 입력하세요. 이미 등록된 계정의 비밀번호는 이 명령으로 바뀌지 않습니다.
+
+```powershell
+$env:GM_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '최초 관리자 비밀번호' -AsSecureString)).Password
+try {
+    .\build.cmd -f "C:\work\company-site\pom.xml" spring-boot:run
+} finally {
+    Remove-Item Env:GM_ADMIN_PASSWORD -ErrorAction SilentlyContinue
+}
+```
+
+1. [홈페이지](http://127.0.0.1:8080/)를 열고 로그인 없이 사무소 소개(`/website/about`), 주요 업무(`/website/services`), 소식(`/website/news`) 페이지를 둘러보세요.
+2. 새 탭에서 [로그인 화면](http://127.0.0.1:8080/login.html)을 열고 `admin`으로 로그인합니다. 왼쪽 메뉴에서 [홈페이지 관리](http://127.0.0.1:8080/admin/website.html)를 엽니다.
+3. 사이트명을 `나무건축`으로 바꾸고 **소식**을 비공개로 전환한 뒤 **저장 후 공개**를 누릅니다. 첫 탭을 새로고침하면 새 이름이 보이고 소식 메뉴가 사라집니다. `/website/news`를 직접 열어도 비공개 내용을 볼 수 없습니다.
+4. 소식을 다시 공개하고 대표 문구와 연락처, 메뉴 순서를 바꿔 보세요. 페이지를 추가·편집·삭제하거나 사진형과 기본형 중 레이아웃을 고를 수도 있습니다. **저장 후 공개**를 누르면 변경 사항이 바로 반영됩니다. 작업을 마치면 PowerShell에서 **Ctrl+C**로 서버를 중지합니다.
+
+대표 사진을 바꾸려면 생성한 앱의 `src/main/resources/static/images/website.jpg`를 교체하세요. 화면 구조는 `src/main/resources/templates/website/`의 `home.html`(첫 화면)과 `page.html`(상세 화면)에서 수정합니다. 파일을 바꾼 뒤 위의 `verify`와 `spring-boot:run`을 다시 실행하세요. 자세한 수정 방법은 `C:\work\company-site\README.md` 상단의 **홈페이지 및 콘텐츠 관리**에서 확인하세요.
 
 ### Starter가 만드는 프로젝트
 
@@ -52,9 +82,9 @@ PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `-
 
 ### 선택 범위를 정하는 법
 
-- **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`와 `file`을 가져옵니다. 두 모듈 모두 `audit` → `menu` → `admin-ui`가 필요하므로 회원 관리, 권한 검사, Grid와 DB도 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
-- **브라우저 로그인은 따로 고릅니다.** `security`는 로그인 API, `login-ui`는 로그인 화면과 인증, `admin-ui`는 회원·역할 관리 화면을 제공합니다. `admin-ui`나 업무 모듈만 선택하면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
-- **전체 기능을 시험할 때는** `help`에 네 모듈을 더하세요. `help`만 고르면 35개 중 31개를 포함합니다. 로그인 화면, Log4j2, S3, 유틸리티는 별도입니다. 전체 구성을 시험하려면 `--modules "help,login-ui,logging,file-s3,utils"`를 사용하세요. `all`이라는 모듈 ID는 없습니다.
+- **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`, `file`, `editor`를 가져옵니다. 공통코드와 첨부파일에 모두 필요한 `audit` → `menu` → `admin-ui`는 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
+- **로그인 화면이 필요한지 확인하세요.** `website`에는 `login-ui`가 포함됩니다. `admin-ui`나 `board`만 고르면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
+- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils"`를 사용하세요. `help`가 37개 중 32개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
 
 ## DB와 요청 로그 고르기
 
@@ -89,6 +119,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 | ID | Eclipse 선택 항목 | 제공 기능 | 자동 포함 |
 | --- | --- | --- | --- |
+| `website` | 홈페이지 및 콘텐츠 관리 | 방문자용 홈페이지와 상세 페이지, 관리자용 메뉴·콘텐츠·레이아웃 편집, [실행 예제](#홈페이지-만들고-수정하기) | `admin-ui`, `login-ui` |
 | `web` | 웹 API | Spring MVC, 요청값 검증, `GET /api/hello` | — |
 | `api` | 공통 API 응답 및 예외 처리 | JSON 응답 형식, 업무 오류 코드, API와 화면 예외 처리 분리 | `web` |
 | `mybatis` | 구름몽글 MyBatis | JDBC 연결, XML 매퍼, DB별 SQL과 날짜 조회 예제 | — |
@@ -97,6 +128,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `style` | 공통 스타일 (SCSS) | 반응형 레이아웃, 테마 변수, 표·폼·모달 스타일과 SCSS 빌드 | `web` |
 | `javascript` | 공통 JavaScript | Fetch 요청, 폼 검증, 모달·알림·확인창, 페이지 이동 | `web` |
 | `grid` | 공통 Grid | 표 정렬·페이징·행 선택·편집, 엑셀 업로드와 다운로드 | `javascript`, `style` |
+| `editor` | Mongle Editor (WYSIWYG Editor) | 문서·HTML 편집, 표·수식·이미지 삽입과 문서 변환, `/mongle-editor/index.html` | `web` |
 | `logging` | 로그 관리 (Log4j2) | 환경별 출력·보관 설정, 민감 정보 마스킹 | — |
 
 ### 인증과 관리자 기능
@@ -116,14 +148,14 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `common-code` | 공통코드 관리 | 코드 그룹·상하위 코드·추가 속성, 폼과 Grid 선택값, `/common-codes.html` | `audit` |
 | `file` | 공통 파일 및 첨부파일 관리 | 자료실, 임시 업로드·문서 연결, 미리보기와 ZIP, 로컬·NAS 저장, `/files.html` | `audit` |
 | `file-s3` | S3 호환 파일 저장소 | 첨부파일을 Amazon S3 또는 호환 버킷에 보관 | `file` |
-| `board` | 공통 게시판 및 공지사항 관리 | 비밀글·댓글·첨부·상단 고정·예약 게시, `/board.html`과 `/notices.html` | `common-code`, `file` |
-| `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 게시판 알림, `/messages.html` | `board` |
-| `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치와 역할별 노출, `/dashboard.html`과 `/widgets.html` | `notification` |
-| `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `dashboard` |
+| `board` | 공통 게시판 및 공지사항 관리 | 비밀글·댓글·첨부·상단 고정·예약 게시, `/board.html`과 `/notices.html` | `common-code`, `file`, `editor` |
+| `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 게시판 알림, `/messages.html` | `board`, `editor` |
+| `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치와 역할별 노출, `/dashboard.html`과 `/widgets.html` | `notification`, `editor` |
+| `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `dashboard`, `editor` |
 | `organization` | 공통 조직 및 부서 관리 | 회사·사업장·부서·팀, 주 소속·겸직, 부서별 공유, `/organization.html` | `calendar` |
 | `data-scope` | 공통 데이터 접근 권한 및 조회 범위 관리 | 본인·부서·하위 부서·전체 조회 범위, 역할 정책과 회원 예외, `/data-scope.html` | `organization` |
-| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope` |
-| `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval` |
+| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `editor` |
+| `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval`, `editor` |
 | `search` | 공통 통합검색 관리 | 원문 접근 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `task` |
 
 ### 운영과 외부 연동
@@ -134,11 +166,11 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `report` | 공통 통계 및 리포트 관리 | 업무·결재 통계, 기간·부서별 차트, 엑셀·PDF와 정기 리포트, `/reports.html` | `scheduler` |
 | `system-config` | 공통 시스템 환경설정 관리 | 전체·부서·개인 설정, 정책 변경 결재, 예약 적용과 복원, `/system-config.html` | `report` |
 | `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `system-config` |
-| `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `messaging` |
+| `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `messaging`, `editor` |
 | `integration` | 공통 API 및 외부 시스템 연계 관리 | 외부 API 호출, 송수신 웹훅, 정기 연계와 재처리, `/integrations.html` | `document` |
 | `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `integration` |
 | `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 계정별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `preference` |
-| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n` |
+| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `editor` |
 
 ### 선택 후 별도 준비가 필요한 기능
 
