@@ -34,9 +34,9 @@
 
 ### 생성한 앱에서 기능을 배우고 바꾸기
 
-Eclipse의 **Package Explorer**에서 앱의 `pom.xml` 옆에 있는 `README.md`를 더블클릭합니다. **Generic Code Editor**에서 Markdown 원문을 읽고 편집한 뒤 **Ctrl+S**로 저장할 수 있습니다. 파일이 열리지 않으면 오류 탭을 닫고 파일을 우클릭해 **Open With → Generic Code Editor**를 선택하세요.
+Eclipse의 **Package Explorer**에서 앱의 `pom.xml` 옆에 있는 `README.md`를 더블클릭합니다. 하단의 **Markdown Source** 탭에서 원문을 편집하고 **Preview** 탭에서 저장 전 변경 사항까지 확인할 수 있습니다. **Ctrl+S**로 저장하세요. 두 탭이 보이지 않으면 문서를 닫고 파일을 우클릭해 **Open With → GureumMongle Markdown Editor**를 선택하세요.
 
-**Outline**에서 **처음 실행하기**를 선택해 기본 동작을 확인합니다. **기능별 실습** 표에는 직접 선택한 기능과 자동 포함된 기능, 함께 적용된 연동이 구분되어 있습니다. **Ctrl+F**로 기능 이름을 검색하거나 **Outline**에서 해당 실습으로 이동하세요. 표의 파일 경로는 앱에 생성된 소스와 테스트를 가리킵니다.
+**Preview**에서 **실행 방법**을 눌러 기본 동작을 확인합니다. **기능별 실습** 표에는 직접 선택한 기능과 자동 포함된 기능, 함께 적용된 연동이 구분되어 있습니다. 기능 이름을 눌러 해당 실습으로 이동하거나 **Markdown Source**에서 **Ctrl+F**로 검색하세요. 표의 파일 경로는 앱에 생성된 소스와 테스트를 가리킵니다.
 
 | 해 볼 일 | 어느 실습에서 확인하나요? |
 | --- | --- |
