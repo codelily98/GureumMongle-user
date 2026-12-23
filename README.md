@@ -22,6 +22,8 @@
 | 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
 | 역할별 메뉴가 있는 관리자 앱 | `menu,login-ui` | 둘 다 자동 | 메뉴 등록과 역할별 노출·접근 설정 |
+| 테이블에서 업무 화면 만들기 | `crud` | 둘 다 자동 | 생성 앱 README의 고객 관리 실습으로 화면과 테스트 생성 |
+| DB 버전과 배포 SQL 관리 | `db-migration` | 둘 다 자동 | `.\ops\Invoke-Database.ps1 plan`으로 미적용 파일 확인 |
 | 다국어 관리자 앱 | `i18n,login-ui` | 둘 다 자동 | 브라우저별 언어 선택, `/i18n.html`에서 번역 사전 관리 |
 | 조직도와 부서 자료실 | `organization,login-ui` | 둘 다 자동 | `/organization.html`에서 소속 발령과 부서 자료 공유 |
 | 첨부파일이 있는 사내 공지 게시판 | `board,login-ui` | 둘 다 자동 | 공지 등록, 첨부, 게시글·댓글 관리 |
@@ -158,7 +160,7 @@ $app = 'C:\work\company-site'
 - **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`, `file`, `editor`를 가져옵니다. 공통코드와 첨부파일에 모두 필요한 `audit` → `menu` → `admin-ui`는 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
 - **로그인 화면이 필요한지 확인하세요.** `website`에는 `login-ui`가 포함됩니다. `admin-ui`나 `board`만 고르면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
 - **새 프로젝트에서 예전 구성을 유지하려면** 조직이나 조회 범위에 일정·위젯·메시지·게시판이 필요할 때 `organization,calendar` 또는 `data-scope,calendar`를 선택하세요. 계정별 언어 설정까지 사용하려면 `i18n,preference`를 선택합니다. `approval`, `messaging`, `help`는 기존 연동이 자동으로 포함됩니다.
-- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils"`를 사용하세요. `help`가 38개 중 33개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
+- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils,crud"`를 사용하세요. `help`가 40개 중 33개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. `crud`가 업무 화면 생성기와 DB 변경 관리를 추가하고 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
 
 ## DB와 요청 로그 고르기
 
@@ -197,6 +199,8 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `web` | 웹 API | Spring MVC, 요청값 검증, `GET /api/hello` | — |
 | `api` | 공통 API 응답 및 예외 처리 | JSON 응답 형식, 업무 오류 코드, API와 화면 예외 처리 분리 | `web` |
 | `mybatis` | 구름몽글 MyBatis | JDBC 연결, XML 매퍼, DB별 SQL과 날짜 조회 예제 | — |
+| `db-migration` | DB 버전 및 변경 관리 | 모듈별 버전 SQL 계획·검증·적용, 기존 DB 기준과 변경 이력 | `mybatis` |
+| `crud` | 업무 화면 자동 생성기 | 테이블에서 목록·검색·등록·수정·삭제, 메뉴 권한, 엑셀과 테스트 생성 | `menu`, `login-ui`, `db-migration` |
 | `utils` | 구름몽글 유틸 | 날짜·JSON·자료형 변환, 숫자·연락처 서식, 개인정보 마스킹 | — |
 | `thymeleaf` | Thymeleaf | 서버에서 HTML 렌더링, 재사용할 화면 조각 | `web` |
 | `style` | 공통 스타일 (SCSS) | 반응형 레이아웃, 테마 변수, 표·폼·모달 스타일과 SCSS 빌드 | `web` |
@@ -249,7 +253,8 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 ### 선택 후 별도 준비가 필요한 기능
 
-- **업무 화면** — `grid`는 표를 만드는 도구입니다. `grid,mybatis`를 고르면 대용량 엑셀 작업을 위한 큐도 생성됩니다. 회원 관리 화면에서 엑셀 기능을 바로 써 보려면 `admin-ui,login-ui`를 고르세요.
+- **업무 화면** — `crud`를 고르고 앱의 README에 따라 빌드와 DB 연결을 준비합니다. `.\ops\New-Screen.ps1 -Table customer -Title '고객 관리' -Preview`로 확인하고 `-Preview`를 빼면 소스가 생성됩니다. 단독으로 표를 만들려면 `grid`를, 대용량 엑셀 작업 큐까지 쓰려면 `grid,mybatis`를 고르세요.
+- **DB 변경 관리** — `db-migration`의 `New-Migration.ps1`로 버전 SQL을 만들고 `Invoke-Database.ps1 plan`으로 순서를 확인합니다. 적용에는 `apply -ConfirmChange`가 필요합니다. 앱 시작이나 모듈 업데이트 시 버전 SQL은 자동 실행되지 않습니다.
 - **저장소** — `file`의 기본값은 로컬입니다. NAS는 마운트 경로를 지정합니다. `file-s3`를 추가해도 버킷을 사용하려면 `GM_FILES_STORAGE=s3`와 버킷·리전·접근 권한을 설정해야 합니다.
 - **발송** — 앱 내 알림은 `notification`, 코드에서 직접 보낼 메일은 `mail`, 수신 설정·예약·재처리가 필요하면 `messaging`을 선택하세요. 외부 발송은 기본적으로 꺼져 있습니다. `website,mail`을 선택하면 메일 발송 함수를 사용할 수 있습니다. 문의 접수나 상태 변경 시 자동 발송하려면 업무 코드에서 직접 호출하세요. `messaging`에서는 SMTP 또는 SOLAPI 연결과 수신자의 연락처·채널 동의가 필요합니다.
 - **외부 API** — 내 앱의 JSON 응답을 통일하려면 `api`를 사용합니다. 다른 시스템과 데이터를 주고받는 `integration`은 서버에 허용 대상과 인증 방식을 등록한 뒤 `GM_INTEGRATION_ENABLED=true`로 켭니다.
