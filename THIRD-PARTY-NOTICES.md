@@ -7,6 +7,7 @@
 - Mongle Editor는 [jsoup](https://jsoup.org/license)의 HTML 파서와 허용 목록 필터를 Maven 의존성으로 사용합니다. jsoup에는 MIT 라이선스가 적용됩니다. 편집기에 글꼴 파일은 포함되지 않습니다.
 - Mongle Editor의 문서 변환에는 [Apache POI](https://poi.apache.org/), [hwpxlib](https://github.com/neolord0/hwpxlib), [Apache PDFBox](https://pdfbox.apache.org/), [Jackson Databind](https://github.com/FasterXML/jackson-databind)를 Maven 의존성으로 사용합니다. 각 라이브러리에는 Apache License 2.0이 적용됩니다. PDF 인쇄에 쓰는 브라우저는 서버에 별도로 설치합니다.
 - [Eclipse IDE](https://www.eclipse.org/legal/)는 Eclipse 배포판에 포함된 고지와 라이선스를 따릅니다. 사용자용 브랜딩 번들에는 Eclipse Enterprise Java 패키지의 도움말 설정 파일 `helpData.xml`이 포함됩니다.
+- Eclipse 설치 시 일반 웹 프로젝트를 위해 [Apache Tomcat](https://tomcat.apache.org/)을 별도로 내려받습니다. 설치된 각 버전의 `LICENSE`와 `NOTICE`를 확인하세요.
 - 설치 또는 빌드 시 [Eclipse Temurin](https://adoptium.net/), [MyBatipse](https://github.com/mybatis/mybatipse), [Apache Maven](https://maven.apache.org/), [Spring Boot](https://github.com/spring-projects/spring-boot) 및 기타 선택 모듈의 의존성을 별도로 내려받습니다.
 
 업무 앱을 전달할 때는 실제로 포함하는 라이브러리와 리소스의 라이선스 및 고지 파일을 확인하세요.
