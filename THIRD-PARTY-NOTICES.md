@@ -2,7 +2,7 @@
 
 구름몽글 고유 코드에 적용되는 독점 라이선스와 별도로 아래 구성요소에는 각각의 라이선스가 적용됩니다. 업무 앱의 실제 의존성은 선택한 모듈과 앱의 `pom.xml`에 따라 달라집니다.
 
-- [Apache Maven Wrapper](https://github.com/apache/maven-wrapper)에는 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)이 적용됩니다. 배포 ZIP의 `mvnw.cmd`에는 설치별 JDK와 Maven 저장소를 지정하는 변경이 포함되어 있습니다.
+- [Apache Maven Wrapper](https://github.com/apache/maven-wrapper)에는 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)이 적용됩니다. 설치본의 `mvnw.cmd`에는 설치별 JDK와 Maven 저장소를 지정하는 변경이, 생성 앱에는 필요한 경우 설치본의 JDK를 사용할 수 있도록 한 변경이 포함됩니다.
 - [MyBatis](https://github.com/mybatis/mybatis-3) 관련 라이선스와 고지는 사용자 배포 ZIP의 `third-party/mybatis/LICENSE`와 `third-party/mybatis/NOTICE`에 있습니다. Apache License 2.0 전문도 이 경로에서 확인할 수 있습니다.
 - Mongle Editor는 [jsoup](https://jsoup.org/license)의 HTML 파서와 허용 목록 필터를 Maven 의존성으로 사용합니다. jsoup에는 MIT 라이선스가 적용됩니다. 편집기에 글꼴 파일은 포함되지 않습니다.
 - Mongle Editor의 문서 변환에는 [Apache POI](https://poi.apache.org/), [hwpxlib](https://github.com/neolord0/hwpxlib), [Apache PDFBox](https://pdfbox.apache.org/), [Jackson Databind](https://github.com/FasterXML/jackson-databind)를 Maven 의존성으로 사용합니다. 각 라이브러리에는 Apache License 2.0이 적용됩니다. PDF 인쇄에 쓰는 브라우저는 서버에 별도로 설치합니다.

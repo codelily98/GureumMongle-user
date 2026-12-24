@@ -112,7 +112,8 @@ Windows와 PostgreSQL로 배포하려면 아래 명령으로 전용 앱을 만�
 
 ### Starter가 만드는 프로젝트
 
-- **기본 구성** — Java 25와 Spring Boot를 사용하는 Maven 프로젝트입니다. `pom.xml`, `Application.java`, 설정 파일, 기동 테스트와 선택한 기능의 사용 안내를 생성합니다.
+- **기본 구성** — Spring Boot Maven 프로젝트입니다. `pom.xml`, Maven Wrapper, `Application.java`, 설정 파일, 기동 테스트와 사용 안내를 생성합니다. 앱 폴더에서 `.\mvnw.cmd spring-boot:run`으로 시작할 수 있습니다.
+- **WAS 선택** — 자동이면 웹 앱에만 내장 Tomcat을 구성합니다. `--was tomcat`은 Java 25 실행 JAR, `--was jeus`는 Java 21 WAR를 만듭니다. 둘 다 웹 API가 포함되고 개발 중에는 내장 Tomcat으로 실행됩니다. JEUS에 배포할 때는 Servlet 6.1을 지원하는 JEUS 11과 공급사의 최신 보안 패치가 필요합니다.
 - **선택 기능** — Eclipse 마법사와 `starter.cmd`는 같은 생성기를 사용합니다. 선택한 기능의 소스, 화면, SQL과 테스트가 앱에 들어갑니다. Spring Security는 `security`를 직접 고르거나 다른 모듈이 요구할 때 포함됩니다.
 - **공통 라이브러리** — MyBatis를 쓰는 앱에는 설치 버전의 `gureummongle-spring-boot-starter` 의존성도 추가됩니다. 생성한 앱은 설치 폴더 밖에서 수정하세요.
 
@@ -131,7 +132,7 @@ PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `-
 .\build.cmd -f "C:\work\team-board\pom.xml" verify
 ```
 
-`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd --plan --modules "website,mail"`로 생성 전에 자동 포함 모듈과 DB, 요청 로그 저장소를 볼 수 있습니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션을 지정해 새 앱을 생성할 때는 `--name`과 `--package`가 필요합니다.
+`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd --plan --modules "website,mail"`로 생성 전에 자동 포함 모듈과 WAS, DB, 요청 로그 저장소를 볼 수 있습니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, WAS, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션을 지정해 새 앱을 생성할 때는 `--name`과 `--package`가 필요합니다.
 
 빌드에서 **BUILD SUCCESS**가 보이면 [로그인과 포털 실행하기](#로그인과-포털-실행하기)의 안내에 따라 관리자 계정을 준비하고 `team-board`를 실행하세요.
 
