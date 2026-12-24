@@ -1,12 +1,27 @@
 # 구름몽글 Starter · Windows 사용자 배포판
 
-**[Windows용 setup.bat 받기](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/setup.bat)**
+**[Windows 일반판 설치 파일 받기](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/setup.bat)** · [폐쇄망 검토판 설치](#폐쇄망-검토판-설치)
 
 구름몽글 Starter로 **Spring Boot 기반 Maven 프로젝트**를 만들 수 있습니다. Eclipse 마법사나 명령줄에서 필요한 기능을 고르면 앱 소스, 설정, 테스트와 사용 안내가 함께 생성됩니다. 만들어진 프로젝트에서 업무에 맞게 코드를 수정하세요.
 
-업무 모듈 없이 시작하려면 **File → New → Other… → Spring Boot → Spring Starter Project**를 선택하세요. 내장 목록에서 Spring Boot 버전과 의존성을 선택하면 표준 Maven 프로젝트를 생성합니다. 폐쇄망에서 빌드하려면 설치 안내에 따라 관리자가 준비한 Maven 저장소 팩을 먼저 적용하세요.
+업무 모듈 없이 시작하려면 **File → New → Other… → Spring Boot → Spring Starter Project**를 선택하세요. 내장 목록에서 Spring Boot 버전과 의존성을 선택하면 표준 Maven 프로젝트를 생성합니다. 일반판에서 선택할 수 있는 의존성은 총 199종이며 버전마다 목록이 다릅니다.
 
 [설치](#처음-설치하기) · [홈페이지 만들기](#홈페이지-만들고-수정하기) · [목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
+
+## 폐쇄망 검토판 설치
+
+위 설치 파일로는 인터넷을 통해 일반판을 받습니다. 폐쇄망용 ZIP은 별도로 배포하며 JDK, Eclipse, Tomcat과 전용 Maven 저장소가 들어 있습니다.
+
+| 파일 | Spring Starter Project 선택 항목 |
+| --- | --- |
+| `GureumMongle-offline-0.1.37-review.zip` | 일반판과 같은 199종 |
+| `GureumMongle-offline-0.1.38-transfer-review.zip` | Hazelcast, Spring Session for Hazelcast, Testcontainers, Milvus를 제외한 195종. Spring Boot 4.2.1에서 180종, 4.1.4에서 190종, 4.0.11에서 188종 |
+
+0.1.38 반입 검토판은 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
+
+**두 ZIP 모두 반입 심사가 필요합니다.** 0.1.38에는 Guava의 [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94)가 남아 있습니다. ZIP의 `OFFLINE.md`와 `security/transfer-risks.json`을 확인하세요. CVE 0건이 반입 조건이면 두 ZIP 모두 반입하지 마세요.
+
+승인받은 ZIP의 SHA-256을 배포처가 제공한 값과 대조하고 전체를 새 폴더에 풀어 **폴더 안의 `setup.bat`**을 실행하세요. 이전 설치 폴더나 Maven 캐시를 재사용하지 마세요. 갱신할 때도 심사를 마친 ZIP을 별도 경로에 설치하세요.
 
 <!-- starter-selection -->
 ## 목적별 추천 조합
@@ -282,6 +297,8 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 ## 처음 설치하기
 
+아래 절차는 인터넷을 사용할 수 있는 일반판용입니다.
+
 1. [Windows용 setup.bat](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/setup.bat) 한 파일을 다운로드 폴더에 저장합니다. 코드가 화면에 보이면 링크를 우클릭해 **다른 이름으로 링크 저장**을 선택합니다. 파일 이름이 `setup.bat.txt`로 끝나지 않는지 확인하세요.
 2. 다운로드한 `setup.bat`을 더블클릭합니다. **Enter**를 누르면 기본 폴더 `%LOCALAPPDATA%\GureumMongle-user`에 설치합니다. 원하는 위치가 있으면 `D:\GM`처럼 새 폴더나 빈 폴더의 경로를 입력하세요.
 3. 설치 프로그램이 [최신 배포 정보](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/latest.json)에서 버전을 확인합니다. ZIP을 내려받아 SHA-256과 파일 목록을 검사하고 JDK와 Eclipse를 준비합니다.
@@ -340,6 +357,8 @@ try {
 3. 서버는 **Ctrl+C**로 종료합니다. 일반 사용자도 필요하면 첫 실행 전에 `GM_USER_PASSWORD`로 `user` 계정을 만들거나 관리자 화면에서 회원을 등록하세요.
 
 ## 최신판으로 업데이트하기
+
+일반판에서만 아래 절차를 사용하세요. [폐쇄망 검토판](#폐쇄망-검토판-설치)은 별도 경로에 설치합니다.
 
 실행 중인 앱과 Eclipse를 닫은 뒤 **설치 폴더의 `update.bat`을 더블클릭**합니다. 다운로드한 설치 파일을 다시 실행해 기존 설치 경로를 선택해도 됩니다.
 
