@@ -14,6 +14,8 @@
 
 | 파일 | Spring Starter Project 선택 항목 |
 | --- | --- |
+| `GureumMongle-offline-0.2.0-standard.zip` | 공개 **205종**. Boot 4.2.1에서 187종, 4.1.4에서 200종, 4.0.11에서 198종. 잔여 위험 검토 필요 |
+| `GureumMongle-offline-0.2.0-secure.zip` | **189종**. Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종. POM 포함 검사 |
 | `GureumMongle-offline-0.1.37-review.zip` | 일반판과 같은 199종 |
 | `GureumMongle-offline-0.1.38-transfer-review.zip` | Hazelcast, Spring Session for Hazelcast, Testcontainers, Milvus를 제외한 195종. Spring Boot 4.2.1에서 180종, 4.1.4에서 190종, 4.0.11에서 188종 |
 | `GureumMongle-offline-0.1.39-airgap.zip` | 0.1.38에서 Cassandra 계열 5종과 Azure Cosmos DB를 추가로 제외한 **189종**. Spring Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종 |
@@ -23,7 +25,12 @@
 | `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
 | `GureumMongle-offline-0.1.44-airgap.zip` | **189종**. 새 프로젝트에서 파일 요청 로그를 선택하면 JDK와 기존 Jackson으로 인덱스를 만듭니다. |
 
-0.1.38~0.1.44는 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
+**0.2.0은 반입 기준에 따라 한 판을 선택하세요.** Standard와 Secure의 설치 폴더, Eclipse 작업 공간과 Maven 저장소를 분리하세요. 기존 설치 위에 덮어쓰면 다른 판의 라이브러리가 섞일 수 있습니다. 두 판 모두 상용 Tanzu 8종은 포함하지 않습니다.
+
+- **Standard**는 공개 205종 중 핵심·주요 26종을 중점 관리하고, 나머지는 Spring Initializr의 기본 의존성과 플러그인 구성을 따릅니다. 설치 전에 ZIP의 `security/standard-findings.md`와 별도 심사 자료의 경고 목록을 확인하세요. CVE 0건이 반입 조건이면 Standard를 사용하지 마세요.
+- **Secure**는 0.1.44의 189종과 선별한 플러그인 설정을 유지합니다. 반입 전 `security/2026-12-25-editions.md`와 해당 ZIP의 검사 결과를 확인하세요. 두 판 모두 새 파일 요청 로그에는 JDK와 Jackson을 사용합니다.
+
+0.1.38~0.1.44와 0.2.0 Secure는 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
 
 **반입 전** 해당 ZIP의 `OFFLINE.md`에서 설치 조건을 확인한 뒤 다음 문서에서 검사 범위와 결과를 확인하세요.
 
@@ -222,7 +229,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 요청 로그 저장소를 직접 지정하면 `logging`과 `audit`, 회원·메뉴 관리까지 추가됩니다. **자동**은 두 모듈이 모두 포함된 경우에만 파일 방식을 사용합니다. `audit`이 없는 앱에서 일반 파일 로그만 필요하면 `logging`을 고르고 저장소는 자동으로 두세요. 첨부파일의 `file` 모듈과 요청 로그의 `--log-store file`은 서로 다른 설정입니다.
 
-0.1.44에서 생성한 앱은 파일 요청 로그를 `<GM_LOG_INDEX_PATH>/<환경>/<노드>/index-v1`에 시간대별 ZIP 파일로 나눠 저장합니다. 파일 하나에 최대 512건이 들어갑니다. 이전 Lucene 인덱스를 계속 조회해야 한다면 0.1.43 앱과 기존 저장소를 별도로 보관하세요.
+0.1.44 이후 생성한 앱은 파일 요청 로그를 `<GM_LOG_INDEX_PATH>/<환경>/<노드>/index-v1`에 시간대별 ZIP 파일로 나눠 저장합니다. 파일 하나에 최대 512건이 들어갑니다. 이전 Lucene 인덱스를 계속 조회해야 한다면 0.1.43 앱과 기존 저장소를 별도로 보관하세요.
 
 ## 모듈별 기능과 자동 포함 관계
 
