@@ -18,11 +18,13 @@
 | `GureumMongle-offline-0.1.38-transfer-review.zip` | Hazelcast, Spring Session for Hazelcast, Testcontainers, Milvus를 제외한 195종. Spring Boot 4.2.1에서 180종, 4.1.4에서 190종, 4.0.11에서 188종 |
 | `GureumMongle-offline-0.1.39-airgap.zip` | 0.1.38에서 Cassandra 계열 5종과 Azure Cosmos DB를 추가로 제외한 **189종**. Spring Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종 |
 | `GureumMongle-offline-0.1.40-airgap.zip` | 0.1.39와 동일한 **189종**. 오프라인 Maven 저장소의 POM 파일에 대한 보안 검사 결과를 추가로 제공합니다. |
+| `GureumMongle-offline-0.1.41-airgap.zip` | 0.1.40과 동일한 **189종**. DGS·Vaadin·REST Docs에서 과거 버전의 POM을 찾는 경고를 해소하기 위해 플러그인 설정을 조정하고 오프라인 Maven 경고 검사를 추가했습니다. |
 
-0.1.38~0.1.40은 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
+0.1.38~0.1.41은 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
 
 **반입 전** 해당 ZIP의 `OFFLINE.md`에서 설치 조건을 확인한 뒤 다음 문서에서 검사 범위와 결과를 확인하세요.
 
+- **0.1.41**은 `security/2026-12-25-airgap-maven.md`에서 검사 범위와 결과를 확인하세요. 오프라인 검증에서 Maven이 출력하는 모든 `[WARNING]`을 검사합니다. JVM이 표준 오류에 직접 출력하는 메시지는 별도로 구분합니다.
 - **0.1.40**은 `security/2026-12-25-airgap-pom.md`에 POM을 포함한 검사 범위를 설명합니다. `security/pom-inventory.json`에 파일별 목록, `security/pom.cdx.json`에 검사한 구성 요소, `security/pom-report.json`에 POM 검사 결과가 있습니다.
 - **0.1.39**는 `security/2026-12-25-airgap.md`와 `security/transfer-risks.json`을 확인하세요.
 
