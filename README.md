@@ -19,13 +19,15 @@
 | `GureumMongle-offline-0.1.39-airgap.zip` | 0.1.38에서 Cassandra 계열 5종과 Azure Cosmos DB를 추가로 제외한 **189종**. Spring Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종 |
 | `GureumMongle-offline-0.1.40-airgap.zip` | 0.1.39와 동일한 **189종**. 오프라인 Maven 저장소의 POM 파일에 대한 보안 검사 결과를 추가로 제공합니다. |
 | `GureumMongle-offline-0.1.41-airgap.zip` | 0.1.40과 동일한 **189종**. DGS·Vaadin·REST Docs에서 과거 버전의 POM을 찾는 경고를 해소하기 위해 플러그인 설정을 조정하고 오프라인 Maven 경고 검사를 추가했습니다. |
-| `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
 | `GureumMongle-offline-0.1.42-airgap.zip` | **189종**. Eclipse m2e와 JVM의 경고 검사, REST Docs용 JRuby 10.1.3.1, 빌드 프로세스별 호환 옵션을 적용합니다. |
+| `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
+| `GureumMongle-offline-0.1.44-airgap.zip` | **189종**. 새 프로젝트에서 파일 요청 로그를 선택하면 JDK와 기존 Jackson으로 인덱스를 만듭니다. |
 
-0.1.38~0.1.43은 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
+0.1.38~0.1.44는 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
 
 **반입 전** 해당 ZIP의 `OFFLINE.md`에서 설치 조건을 확인한 뒤 다음 문서에서 검사 범위와 결과를 확인하세요.
 
+- **0.1.44**는 새 요청 로그 인덱스에 `lucene-core`와 Vector 경고 변환 설정을 사용하지 않습니다. 기존 Lucene 인덱스는 자동으로 읽거나 이전하지 않습니다. 이전 요청은 별도 환경에서 0.1.43 앱으로 조회하세요. `security/2026-12-25-airgap-index.md`에서 변경 사항과 검사 범위를 확인하세요.
 - **0.1.43**은 새 JPA 프로젝트에 `spring.jpa.open-in-view=false`를 적용합니다. 화면과 응답에 필요한 데이터는 트랜잭션 안에서 조회하세요. Eclipse 실행 시 Git용 HOME이 비어 있으면 해당 프로세스에서 Windows 사용자 프로필을 사용합니다. `security/2026-12-25-airgap-warnings.md`에 세부 조치와 검사 범위가 있습니다.
 - **0.1.42**는 `security/2026-12-25-airgap-jvm.md`에서 경고의 원인과 공식 호환 옵션 적용 범위를 확인하세요. 기존 프로젝트의 POM은 바꾸지 않습니다. 새 경로에 설치하고 프로젝트를 생성하세요.
 - **0.1.41**은 `security/2026-12-25-airgap-maven.md`에서 검사 범위와 결과를 확인하세요. 오프라인 검증에서 Maven이 출력하는 모든 `[WARNING]`을 검사합니다. JVM이 표준 오류에 직접 출력하는 메시지는 별도로 구분합니다.
@@ -215,10 +217,12 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | --- | --- | --- |
 | 앱 실행과 오류 로그 | `logging`을 선택하고 요청 로그는 자동 | Log4j2 콘솔·파일. `web`과 함께 쓰면 요청 ID, MyBatis와 함께 쓰면 개발 환경에서 SQL 진단 가능 |
 | 누가 로그인하고 메뉴를 사용했는지 | `audit` | 회원 DB에 남긴 활동 이력과 통계, `/admin/audit.html` |
-| 한 서버에서 요청별 소요 시간과 오류 추적 | 파일 · `--log-store file` | 서버별 Lucene 인덱스, `/admin/logs.html` |
+| 한 서버에서 요청별 소요 시간과 오류 추적 | 파일 · `--log-store file` | 서버별 파일 인덱스, `/admin/logs.html` |
 | 여러 서버의 요청을 같은 DB에서 조회 | DB · `--log-store db` | 업무 DB에 모은 요청 기록, `/admin/logs.html` |
 
 요청 로그 저장소를 직접 지정하면 `logging`과 `audit`, 회원·메뉴 관리까지 추가됩니다. **자동**은 두 모듈이 모두 포함된 경우에만 파일 방식을 사용합니다. `audit`이 없는 앱에서 일반 파일 로그만 필요하면 `logging`을 고르고 저장소는 자동으로 두세요. 첨부파일의 `file` 모듈과 요청 로그의 `--log-store file`은 서로 다른 설정입니다.
+
+0.1.44에서 생성한 앱은 파일 요청 로그를 `<GM_LOG_INDEX_PATH>/<환경>/<노드>/index-v1`에 시간대별 ZIP 파일로 나눠 저장합니다. 파일 하나에 최대 512건이 들어갑니다. 이전 Lucene 인덱스를 계속 조회해야 한다면 0.1.43 앱과 기존 저장소를 별도로 보관하세요.
 
 ## 모듈별 기능과 자동 포함 관계
 
