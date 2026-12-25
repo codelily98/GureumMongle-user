@@ -14,6 +14,7 @@
 
 | 파일 | Spring Starter Project 선택 항목 |
 | --- | --- |
+| `GureumMongle-offline-0.2.3-standard.zip` | 공개 **205종**. 압축 해제 후 `GureumMongle.exe`로 Eclipse 시작 |
 | `GureumMongle-offline-0.2.2-standard.zip` | 공개 **205종**. JDK 25에서 Spring Boot 의존성과 구름몽글 기능을 한 마법사에서 선택 |
 | `GureumMongle-offline-0.2.1-standard.zip` | 공개 **205종**. Boot 4.2.1에서 187종, 4.1.4에서 200종, 4.0.11에서 198종. 고위험 의존성 패치와 선택 항목별 잔여 위험 목록 포함 |
 | `GureumMongle-offline-0.2.0-standard.zip` | 공개 **205종**. Boot 4.2.1에서 187종, 4.1.4에서 200종, 4.0.11에서 198종. 잔여 위험 검토 필요 |
@@ -26,6 +27,8 @@
 | `GureumMongle-offline-0.1.42-airgap.zip` | **189종**. Eclipse m2e와 JVM의 경고 검사, REST Docs용 JRuby 10.1.3.1, 빌드 프로세스별 호환 옵션을 적용합니다. |
 | `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
 | `GureumMongle-offline-0.1.44-airgap.zip` | **189종**. 새 프로젝트에서 파일 요청 로그를 선택하면 JDK와 기존 Jackson으로 인덱스를 만듭니다. |
+
+**0.2.3 Standard**는 짧고 쓰기 가능한 새 폴더에 압축을 푼 후 `GureumMongle.exe`를 실행합니다. 첫 실행에 동봉된 JDK, Eclipse, Tomcat, Maven 저장소를 준비합니다. 설치·빌드용 스크립트를 직접 실행할 필요가 없습니다. **Spring Starter Project**로 새 앱을 만든 다음 `pom.xml`을 수정하고 프로젝트 우클릭 → **Run As → Maven clean + build**를 실행하세요. 추가할 버전의 POM, JAR, 상위·전이 의존성과 플러그인이 설치 폴더의 `.tools\home\.m2\repository`에 있어야 합니다. 프로젝트에서 **Run As → Spring Boot App**으로 실행하세요. 반입 전 `security/standard-findings.md`의 미해결 항목을 검토하세요.
 
 **0.2.2 Standard**는 공개 의존성 205종과 통합 Starter를 제공합니다. 설치 폴더의 `setup.bat`으로 JDK 25, Eclipse, Tomcat과 오프라인 Maven 저장소를 준비하세요. **Spring Starter Project**의 의존성 화면의 **Finish**와 Java 25에서 **Next**로 이동하는 기능 선택을 지원합니다. 개발용 Eclipse의 JVM과 m2e 호환 옵션은 IDE 프로세스에만 적용됩니다. 반입 전 `security/2026-12-25-standard-022.md`와 해당 ZIP의 검사 자료를 확인하세요. 아래 0.2.1의 검사 결과는 이전 판 기준입니다.
 
