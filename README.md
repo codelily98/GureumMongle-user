@@ -17,10 +17,14 @@
 | `GureumMongle-offline-0.1.37-review.zip` | 일반판과 같은 199종 |
 | `GureumMongle-offline-0.1.38-transfer-review.zip` | Hazelcast, Spring Session for Hazelcast, Testcontainers, Milvus를 제외한 195종. Spring Boot 4.2.1에서 180종, 4.1.4에서 190종, 4.0.11에서 188종 |
 | `GureumMongle-offline-0.1.39-airgap.zip` | 0.1.38에서 Cassandra 계열 5종과 Azure Cosmos DB를 추가로 제외한 **189종**. Spring Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종 |
+| `GureumMongle-offline-0.1.40-airgap.zip` | 0.1.39와 동일한 **189종**. 오프라인 Maven 저장소의 POM 파일에 대한 보안 검사 결과를 추가로 제공합니다. |
 
-0.1.38과 0.1.39는 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
+0.1.38~0.1.40은 Spring Modulith의 API·APT·Moments만 지원합니다. Vaadin의 Copilot Java 의존성을 제외했고 JTE는 Java 전용입니다. Eclipse의 Gradle 연동과 플러그인 개발용 PDE UI도 제외했습니다.
 
-**0.1.39 반입 전** ZIP의 `OFFLINE.md`, `security/2026-12-25-airgap.md`, `security/transfer-risks.json`에서 설치 조건과 보안 검사 범위 및 결과를 확인하세요.
+**반입 전** 해당 ZIP의 `OFFLINE.md`에서 설치 조건을 확인한 뒤 다음 문서에서 검사 범위와 결과를 확인하세요.
+
+- **0.1.40**은 `security/2026-12-25-airgap-pom.md`에 POM을 포함한 검사 범위를 설명합니다. `security/pom-inventory.json`에 파일별 목록, `security/pom.cdx.json`에 검사한 구성 요소, `security/pom-report.json`에 POM 검사 결과가 있습니다.
+- **0.1.39**는 `security/2026-12-25-airgap.md`와 `security/transfer-risks.json`을 확인하세요.
 
 0.1.38 검토판에 남아 있는 Guava의 [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94)는 해당 ZIP의 `security/transfer-risks.json`에 기록돼 있습니다. CVE 0건이 반입 조건이면 0.1.37과 0.1.38은 반입하지 마세요.
 
