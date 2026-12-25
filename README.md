@@ -4,7 +4,7 @@
 
 구름몽글 Starter로 **Spring Boot 기반 Maven 프로젝트**를 만들 수 있습니다. Eclipse 마법사나 명령줄에서 필요한 기능을 고르면 앱 소스, 설정, 테스트와 사용 안내가 함께 생성됩니다. 만들어진 프로젝트에서 업무에 맞게 코드를 수정하세요.
 
-업무 모듈 없이 시작하려면 **File → New → Other… → Spring Boot → Spring Starter Project**를 선택하세요. 내장 목록에서 Spring Boot 버전과 의존성을 선택하면 표준 Maven 프로젝트를 생성합니다. 일반판에서 선택할 수 있는 의존성은 총 199종이며 버전마다 목록이 다릅니다.
+**File → New → Other… → Spring Boot → Spring Starter Project**에서 Spring Boot 의존성을 고릅니다. 일반 앱은 **Finish**로 마치고, 구름몽글 기능이 필요하면 **Java 25**를 선택한 뒤 의존성 화면에서 **Next**를 누르세요. Java 17·21에서는 의존성 화면이 마지막입니다. 일반판에서 선택할 수 있는 의존성은 총 199종이며 버전마다 목록이 다릅니다.
 
 [설치](#처음-설치하기) · [홈페이지 만들기](#홈페이지-만들고-수정하기) · [목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
 
@@ -103,7 +103,7 @@ Eclipse의 **Package Explorer**에서 앱의 `pom.xml` 옆에 있는 `README.md`
 .\build.cmd -f "C:\work\company-site\pom.xml" verify
 ```
 
-Eclipse로 생성하려면 **구름몽글 Starter**에서 이름 `company-site`, 패키지 `kr.example.company`, 상위 폴더 `C:\work`를 입력하고 **홈페이지 및 콘텐츠 관리**만 선택하세요. 이미 생성했다면 위의 두 번째 명령부터 실행합니다.
+Eclipse에서 만들려면 **Spring Boot → Spring Starter Project**를 열고 **Java 25**를 선택하세요. 이름에 `company-site`, 패키지에 `kr.example.company`를 입력하고 **Use default location**을 해제한 뒤 **Location**에 `C:\work\company-site`를 넣습니다. **Next**로 의존성 화면을 열고 선택을 비운 뒤 다시 **Next**를 눌러 **홈페이지 및 콘텐츠 관리**만 선택하세요. **Finish**로 생성했다면 위의 두 번째 명령부터 실행합니다.
 
 **BUILD SUCCESS**를 확인한 뒤 같은 창에서 다음 명령을 실행합니다. 첫 실행 때 등록할 `admin` 계정의 비밀번호는 8자 이상, UTF-8 기준 72바이트 이하로 입력하세요. 이미 등록된 계정의 비밀번호는 이 명령으로 바뀌지 않습니다.
 
@@ -161,32 +161,35 @@ Windows와 PostgreSQL로 배포하려면 아래 명령으로 전용 앱을 만�
 - **기본 구성** — Spring Boot Maven 프로젝트입니다. `pom.xml`, Maven Wrapper, `Application.java`, 설정 파일, 기동 테스트와 사용 안내를 생성합니다. 앱 폴더에서 `.\mvnw.cmd spring-boot:run`으로 시작할 수 있습니다.
 - **IDE에서 바로 실행** — 일반 Eclipse와 STS에서는 **Existing Maven Projects**로 가져오고 IntelliJ IDEA에서는 앱 폴더를 엽니다. 일반 Eclipse에서는 `ops` 폴더의 공유 실행 설정을 사용할 수 있습니다.
 - **Eclipse Servers** — 구름몽글 Eclipse의 **Add and Remove…**로 웹 앱을 관리하고 **Start / Debug**로 실행합니다. 기존 Spring MVC와 Java EE 웹 앱용으로 설치 시 Apache Tomcat 9, 10.1, 11을 별도로 내려받습니다.
-- **WAS 선택** — 자동이면 웹 앱에만 내장 Tomcat을 구성합니다. `--was tomcat`은 Java 25 실행 JAR, `--was jeus`는 Java 21 WAR를 만듭니다. 둘 다 웹 API가 포함되고 개발 중에는 내장 Tomcat으로 실행됩니다. JEUS에 배포할 때는 Servlet 6.1을 지원하는 JEUS 11과 공급사의 최신 보안 패치가 필요합니다.
-- **선택 기능** — Eclipse 마법사와 `starter.cmd`는 같은 생성기를 사용합니다. 선택한 기능의 소스, 화면, SQL과 테스트가 앱에 들어갑니다. Spring Security는 `security`를 직접 고르거나 다른 모듈이 요구할 때 포함됩니다.
+- **WAS 선택** — 자동이면 웹 앱에 내장 Tomcat을 구성합니다. JEUS를 쓰려면 **Java 25**와 **Packaging → War**를 고르고 구름몽글 기능 화면에서 **WAS → JEUS**를 선택합니다. 명령줄에서는 `--spring --java 25 --packaging war --was jeus`로 지정합니다. Java 21 대상 WAR를 빌드하고 개발 중에는 내장 Tomcat으로 실행합니다. 배포에는 Servlet 6.1을 지원하는 JEUS 11과 공급사의 최신 보안 패치가 필요합니다.
+- **선택 기능** — Eclipse 마법사와 `starter.cmd`는 같은 생성기를 사용합니다. 선택한 기능의 소스, 화면, SQL과 테스트가 앱에 들어갑니다. Spring 의존성과 모듈이 함께 요구하는 의존성은 `pom.xml`에 한 번만 선언합니다.
 - **공통 라이브러리** — MyBatis를 쓰는 앱에는 설치 버전의 `gureummongle-spring-boot-starter` 의존성도 추가됩니다. 생성한 앱은 설치 폴더 밖에서 수정하세요.
 
 ### 마법사와 명령줄에서 같은 앱 만들기
 
 아래 두 방법은 같은 사내 게시판 앱을 만듭니다. **Eclipse와 PowerShell 중 한 가지**를 사용하세요. 같은 이름의 폴더가 있으면 생성이 중단됩니다.
 
-1. Eclipse에서 **File → New → Other… → GureumMongle → 구름몽글 Starter**를 엽니다.
-2. **프로젝트 이름**에 `team-board`, **기본 패키지**에 `kr.example.board`, **상위 폴더**에 `C:\work`를 입력합니다. 프로젝트 이름은 영문으로 시작하고 영문·숫자·하이픈·밑줄을 씁니다. 패키지는 각 부분을 영문 소문자로 시작하고 Java 예약어를 피하세요.
-3. **데이터베이스**와 **요청 로그 저장소**는 **자동**으로 두고 **공통 게시판 및 공지사항 관리**와 **로그인 화면**을 체크합니다. **Finish**를 누르면 `C:\work\team-board`를 만들고 Eclipse에 가져옵니다.
+1. Eclipse에서 **File → New → Other… → Spring Boot → Spring Starter Project**를 열고 **Java 25**를 선택합니다.
+2. **Name**에 `team-board`, **Package name**에 `kr.example.board`를 입력합니다. **Use default location**을 해제하고 **Location**에 `C:\work\team-board`처럼 폴더 이름까지 입력하세요. 프로젝트 이름은 영문으로 시작하고 영문·숫자·하이픈·밑줄을 씁니다. 패키지는 각 부분을 영문 소문자로 시작하고 Java 예약어를 피하세요.
+3. **Next**에서 **Spring Web**과 **H2 Database**를 선택하고 다시 **Next**를 누릅니다.
+4. **구름몽글 기능 추가**에서 **공통 게시판 및 공지사항 관리**와 **로그인 화면**을 체크합니다. WAS·DB·요청 로그는 **자동**으로 두고 **Finish**를 누르면 `C:\work\team-board`를 만들고 Eclipse에 가져옵니다.
+
+구름몽글 모듈을 체크하지 않고 WAS·DB·요청 로그를 모두 **자동**으로 두거나 **Back**으로 의존성 화면에 돌아가 **Finish**를 누르면 일반 Spring Boot 앱이 생성됩니다.
 
 PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `--output`은 프로젝트가 생길 상위 폴더입니다. 사용자용 설치 폴더 밖으로 지정하세요.
 
 ```powershell
-.\starter.cmd --name team-board --package kr.example.board --modules "board,login-ui" --output "C:\work"
+.\starter.cmd --spring --name team-board --package kr.example.board --java 25 --dependencies web,h2 --modules board,login-ui --output "C:\work"
 .\build.cmd -f "C:\work\team-board\pom.xml" verify
 ```
 
-`.\starter.cmd --list`로 설치된 모듈 ID를 확인합니다. `.\starter.cmd --plan --modules "website,mail"`로 생성 전에 자동 포함 모듈과 WAS, DB, 요청 로그 저장소를 볼 수 있습니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더, 모듈, WAS, DB, 요청 로그 저장소를 차례로 묻습니다. 옵션을 지정해 새 앱을 생성할 때는 `--name`과 `--package`가 필요합니다.
+`.\starter.cmd --spring --list`는 Spring 의존성 ID를, `.\starter.cmd --list`는 구름몽글 모듈 ID를 표시합니다. `--spring` 명령에 `--plan`을 덧붙이면 파일을 만들기 전에 선택한 의존성과 자동 포함 모듈, WAS, DB, 요청 로그 저장소를 확인할 수 있습니다. `.\starter.cmd`만 실행하면 이름, 패키지, 상위 폴더와 구름몽글 기능을 차례로 묻습니다.
 
 빌드에서 **BUILD SUCCESS**가 보이면 [로그인과 포털 실행하기](#로그인과-포털-실행하기)의 안내에 따라 관리자 계정을 준비하고 `team-board`를 실행하세요.
 
 ### 기존 앱에 모듈 추가하기
 
-앞에서 만든 `company-site`에 SMTP 메일 발송을 추가해 봅니다. 설치 폴더에서 PowerShell을 열고 개발 프로젝트를 지정하세요. 새 프로젝트의 `ops/PROJECT.json`에는 생성 옵션이, `ops/BASELINE.sha256`에는 생성 파일별 기준값이 들어 있습니다. 두 파일 모두 소스와 함께 보관하세요.
+앞에서 만든 `company-site`에 SMTP 메일 발송을 추가해 봅니다. 설치 폴더에서 PowerShell을 열고 개발 프로젝트를 지정하세요. 구름몽글 기능을 포함한 프로젝트에는 `ops/PROJECT.json`에 생성 옵션이, `ops/BASELINE.sha256`에 생성 파일별 기준값이 들어 있습니다. 두 파일 모두 소스와 함께 보관하세요. `--add`와 `--upgrade`는 함께 선택했던 Spring Boot 버전, 의존성, Maven 좌표와 패키징을 유지합니다.
 
 ```powershell
 $app = 'C:\work\company-site'
@@ -217,11 +220,13 @@ $app = 'C:\work\company-site'
 
 | 데이터베이스 | 선택 기준 | 생성 결과와 준비 사항 |
 | --- | --- | --- |
-| 자동 | 필요한 경우에만 DB 사용 | MyBatis가 포함되면 H2, 그 외에는 DB 없음 |
+| 자동 | 구름몽글 MyBatis가 필요할 때 | Spring 의존성에서 고른 외부 드라이버 사용, 없으면 H2 |
 | H2 · `--db h2` | 별도 DB 서버 없이 로컬 실습 | 회원 관리나 대용량 엑셀 작업이 있으면 `./data/`에 저장. 그 외에는 종료 시 사라지는 메모리 DB |
 | Oracle · `--db oracle` | 기존 Oracle 환경 | 기본 접속 대상 `localhost:1521/FREEPDB1` |
 | MySQL · `--db mysql` | 기존 MySQL 환경 | 기본 접속 대상 `localhost:3306/framework` |
 | PostgreSQL · `--db postgresql` | 기존 PostgreSQL 환경 | 기본 접속 대상 `localhost:5432/framework` |
+
+자동 선택은 Oracle·MySQL·PostgreSQL 중 한 가지를 고른 경우 H2를 함께 선택했어도 외부 DB를 사용합니다. 외부 드라이버를 두 개 이상 골랐다면 그중 하나를 **데이터베이스** 또는 `--db`에서 지정하세요.
 
 DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니다. 예를 들어 `login-ui`만 고르면 실행할 때마다 메모리에 계정을 만듭니다. 여기에 `--db h2`를 추가하면 계정과 역할을 파일 DB에 보관합니다. `grid`와 MyBatis를 함께 쓰면 대용량 엑셀 작업을 DB에 접수해 비동기로 처리할 수 있습니다.
 
@@ -333,7 +338,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 1. [Windows용 setup.bat](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/setup.bat) 한 파일을 다운로드 폴더에 저장합니다. 코드가 화면에 보이면 링크를 우클릭해 **다른 이름으로 링크 저장**을 선택합니다. 파일 이름이 `setup.bat.txt`로 끝나지 않는지 확인하세요.
 2. 다운로드한 `setup.bat`을 더블클릭합니다. **Enter**를 누르면 기본 폴더 `%LOCALAPPDATA%\GureumMongle-user`에 설치합니다. 원하는 위치가 있으면 `D:\GM`처럼 새 폴더나 빈 폴더의 경로를 입력하세요.
 3. 설치 프로그램이 [최신 배포 정보](https://raw.githubusercontent.com/codelily98/GureumMongle-user/main/latest.json)에서 버전을 확인합니다. ZIP을 내려받아 SHA-256과 파일 목록을 검사하고 JDK와 Eclipse를 준비합니다.
-4. Eclipse가 열리면 **File → New → Other… → GureumMongle → 구름몽글 Starter**를 선택합니다. 업무 프로젝트는 `C:\work`처럼 설치 폴더 밖에 저장합니다.
+4. Eclipse가 열리면 **File → New → Other… → Spring Boot → Spring Starter Project**를 선택합니다. 업무 프로젝트는 `C:\work\order-api`처럼 설치 폴더 밖에 저장합니다.
 
 Windows 10/11 x64에서 쓰기 가능한 짧은 로컬 경로를 사용하세요. 처음 설치하고 빌드할 때 JDK 25, Eclipse, Maven과 의존성을 인터넷에서 내려받습니다. Git 설치나 GitHub 로그인은 필요 없습니다.
 
@@ -356,7 +361,7 @@ Windows 10/11 x64에서 쓰기 가능한 짧은 로컬 경로를 사용하세요
 ```powershell
 Set-Location 'D:\GM'
 .\starter.cmd --list
-.\starter.cmd --name order-api --package kr.example.order --modules web --db h2 --output "C:\work"
+.\starter.cmd --spring --name order-api --package kr.example.order --java 25 --dependencies web,validation,h2 --modules web,mybatis --output "C:\work"
 .\build.cmd -f "C:\work\order-api\pom.xml" verify
 .\build.cmd -f "C:\work\order-api\pom.xml" spring-boot:run
 ```
