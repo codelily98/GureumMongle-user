@@ -4,7 +4,7 @@
 
 구름몽글 Starter로 **Spring Boot 기반 Maven 프로젝트**를 만들 수 있습니다. Eclipse 마법사나 명령줄에서 필요한 기능을 고르면 앱 소스, 설정, 테스트와 사용 안내가 함께 생성됩니다. 만들어진 프로젝트에서 업무에 맞게 코드를 수정하세요.
 
-**File → New → Other… → Spring Boot → Spring Starter Project**에서 Spring Boot 의존성을 고릅니다. 일반 앱은 **Finish**로 마치고, 구름몽글 기능이 필요하면 **Java 25**를 선택한 뒤 의존성 화면에서 **Next**를 누르세요. Java 17·21에서는 의존성 화면이 마지막입니다. 일반판에서 선택할 수 있는 의존성은 총 199종이며 버전마다 목록이 다릅니다.
+**File → New → Other… → Spring Boot → Spring Starter Project**에서 Spring 의존성을 고릅니다. Java 25 MVC에서는 **Finish**로 기본 기능을 생성하거나 **Next**로 업무 모듈을 추가합니다. Java 17·21과 WebFlux 전용 앱은 기존 Spring 전용 경로를 사용합니다.
 
 [설치](#처음-설치하기) · [홈페이지 만들기](#홈페이지-만들고-수정하기) · [목적별 추천 조합](#목적별-추천-조합) · [DB와 로그](#db와-요청-로그-고르기) · [전체 모듈](#모듈별-기능과-자동-포함-관계) · [첫 API 실행](#첫-spring-boot-앱-만들기) · [로그인과 포털 실행](#로그인과-포털-실행하기) · [업데이트](#최신판으로-업데이트하기)
 
@@ -27,7 +27,7 @@
 | `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
 | `GureumMongle-offline-0.1.44-airgap.zip` | **189종**. 새 프로젝트에서 파일 요청 로그를 선택하면 JDK와 기존 Jackson으로 인덱스를 만듭니다. |
 
-**0.2.2 Standard**는 공개 의존성 205종과 통합 Starter를 제공합니다. 설치 폴더의 `setup.bat`으로 JDK 25, Eclipse, Tomcat과 오프라인 Maven 저장소를 준비하세요. **Spring Starter Project**의 의존성 화면에서 **Finish**로 일반 앱을 만들거나 Java 25에서 **Next**로 구름몽글 기능을 추가합니다. 개발용 Eclipse의 JVM과 m2e 호환 옵션은 IDE 프로세스에만 적용됩니다. 반입 전 `security/2026-12-25-standard-022.md`와 해당 ZIP의 검사 자료를 확인하세요. 아래 0.2.1의 검사 결과는 이전 판 기준입니다.
+**0.2.2 Standard**는 공개 의존성 205종과 통합 Starter를 제공합니다. 설치 폴더의 `setup.bat`으로 JDK 25, Eclipse, Tomcat과 오프라인 Maven 저장소를 준비하세요. **Spring Starter Project**의 의존성 화면의 **Finish**와 Java 25에서 **Next**로 이동하는 기능 선택을 지원합니다. 개발용 Eclipse의 JVM과 m2e 호환 옵션은 IDE 프로세스에만 적용됩니다. 반입 전 `security/2026-12-25-standard-022.md`와 해당 ZIP의 검사 자료를 확인하세요. 아래 0.2.1의 검사 결과는 이전 판 기준입니다.
 
 **0.2.1 Standard**는 공개 205종을 유지하면서 선택 의존성과 빌드 플러그인까지 Critical·High 패치 범위를 넓혔습니다. 설치 ZIP의 `security/standard-by-dependency.md`에서 사용할 항목과 공통 도구의 잔여 위험을 검토하세요. **Critical·High 0건이 필수인 환경에서는 이 판을 반입하지 마세요.** 이전 설치와 분리된 새 경로에 압축을 풀고 `setup.bat`을 실행하세요. 기존 프로젝트의 POM은 자동 변경되지 않습니다.
 
@@ -56,6 +56,12 @@
 승인받은 ZIP의 SHA-256을 배포처가 제공한 값과 대조하고 전체를 새 폴더에 풀어 **폴더 안의 `setup.bat`**을 실행하세요. 이전 설치 폴더나 Maven 캐시를 재사용하지 마세요. 갱신할 때도 심사를 마친 ZIP을 별도 경로에 설치하세요.
 
 <!-- starter-selection -->
+## Eclipse에서 오프라인 빌드하기
+
+프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
+
+`pom.xml`에 의존성을 추가해 저장한 뒤 **Maven → Update Project…**(Alt+F5)로 클래스 경로를 갱신할 수 있습니다. Starter 선택 목록과 관계없이 현재 설치 폴더의 `.tools\home\.m2\repository`를 사용합니다. 의존성의 해당 버전 JAR·POM, 상위 POM, 전이 의존성과 빌드 플러그인이 모두 있어야 합니다. 빠진 파일은 오프라인으로 내려받을 수 없으므로 저장소에 준비한 뒤 다시 빌드하세요.
+
 ## 목적별 추천 조합
 
 아래에서 만들려는 앱과 가장 가까운 행을 고르세요. Eclipse에서는 [모듈 표](#모듈별-기능과-자동-포함-관계)에서 ID에 해당하는 항목을 체크합니다. PowerShell에서는 쉼표로 구분한 ID를 `--modules "board,login-ui"`처럼 한 쌍의 따옴표 안에 넣습니다. DB와 요청 로그 저장소는 별도 항목입니다. **자동**은 명령줄에서 해당 옵션을 생략하는 뜻입니다.
@@ -64,10 +70,10 @@
 | --- | --- | --- | --- |
 | [공개 홈페이지와 관리 화면](#홈페이지-만들고-수정하기) | `website` | 둘 다 자동 | 방문자는 회사소개·사업안내·공지사항 열람과 문의 접수, 관리자는 `/admin/website.html`에서 페이지·공지·문의 관리 |
 | 홈페이지에 메일 발송 코드 추가 | `website,mail` | 둘 다 자동 | `SmtpTransportTest`에서 실제 발송 없이 메일 제목과 본문 확인 |
-| DB와 웹 서버 없이 SMTP 메일 발송 | `mail` | 둘 다 자동 | `SmtpTransport.sendText`로 수신자 한 명에게 보낼 메일 작성 |
-| 웹 없이 시작하는 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | 실행하면 초기화 후 종료. 웹 서버가 필요하면 `web` 추가 |
-| 로그인 없는 REST API | `web` | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
-| PostgreSQL을 쓰는 JSON API | `api` | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
+| DB 없이 SMTP 메일 발송 | `mail` | 둘 다 자동 | `SmtpTransport.sendText`로 수신자 한 명에게 보낼 메일 작성 |
+| 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | Spring MVC와 공통 응답·예외 처리, Spring Security, Log4j2, 테스트 |
+| 인사 API | 선택 안 함 | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
+| PostgreSQL을 쓰는 JSON API | 선택 안 함 | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
 | 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
 | 역할별 메뉴가 있는 관리자 앱 | `menu,login-ui` | 둘 다 자동 | 메뉴 등록과 역할별 노출·접근 설정 |
@@ -175,9 +181,9 @@ Windows와 PostgreSQL로 배포하려면 아래 명령으로 전용 앱을 만�
 1. Eclipse에서 **File → New → Other… → Spring Boot → Spring Starter Project**를 열고 **Java 25**를 선택합니다.
 2. **Name**에 `team-board`, **Package name**에 `kr.example.board`를 입력합니다. **Use default location**을 해제하고 **Location**에 `C:\work\team-board`처럼 폴더 이름까지 입력하세요. 프로젝트 이름은 영문으로 시작하고 영문·숫자·하이픈·밑줄을 씁니다. 패키지는 각 부분을 영문 소문자로 시작하고 Java 예약어를 피하세요.
 3. **Next**에서 **Spring Web**과 **H2 Database**를 선택하고 다시 **Next**를 누릅니다.
-4. **구름몽글 기능 추가**에서 **공통 게시판 및 공지사항 관리**와 **로그인 화면**을 체크합니다. WAS·DB·요청 로그는 **자동**으로 두고 **Finish**를 누르면 `C:\work\team-board`를 만들고 Eclipse에 가져옵니다.
+4. **구름몽글 기본 기능과 업무 모듈**에서 **공통 게시판 및 공지사항 관리**와 **로그인 화면**을 체크합니다. WAS·DB·요청 로그는 **자동**으로 두고 **Finish**를 누르면 `C:\work\team-board`를 만들고 Eclipse에 가져옵니다.
 
-구름몽글 모듈을 체크하지 않고 WAS·DB·요청 로그를 모두 **자동**으로 두거나 **Back**으로 의존성 화면에 돌아가 **Finish**를 누르면 일반 Spring Boot 앱이 생성됩니다.
+Java 25 MVC 앱은 **Back**으로 의존성 화면에 돌아가 **Finish**를 눌러도 기본 기능을 포함합니다. 다음 화면의 업무 모듈 선택은 적용하지 않습니다.
 
 PowerShell에서는 **설치 폴더**에서 아래 명령을 실행하세요. `--output`은 프로젝트가 생길 상위 폴더입니다. 사용자용 설치 폴더 밖으로 지정하세요.
 
@@ -217,7 +223,7 @@ $app = 'C:\work\company-site'
 - **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`, `file`, `editor`를 가져옵니다. 공통코드와 첨부파일에 모두 필요한 `audit` → `menu` → `admin-ui`는 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
 - **로그인 화면이 필요한지 확인하세요.** `website`에는 `login-ui`가 포함됩니다. `admin-ui`나 `board`만 고르면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
 - **새 프로젝트에서 예전 구성을 유지하려면** 조직이나 조회 범위에 일정·위젯·메시지·게시판이 필요할 때 `organization,calendar` 또는 `data-scope,calendar`를 선택하세요. 계정별 언어 설정까지 사용하려면 `i18n,preference`를 선택합니다. `approval`, `messaging`, `help`는 기존 연동이 자동으로 포함됩니다.
-- **전체 기능을 시험하려면** `--modules "help,website,logging,file-s3,utils,crud"`를 사용하세요. `help`가 40개 중 33개를 포함하고, `website`가 홈페이지와 로그인 화면을 추가합니다. `crud`가 업무 화면 생성기와 DB 변경 관리를 추가하고 나머지 세 모듈은 Log4j2, S3, 유틸리티입니다. `all`이라는 모듈 ID는 없습니다.
+- **전체 기능을 시험하려면** `--modules "help,website,file-s3,utils,crud" --log-store file`을 사용하세요. 선행 업무 모듈은 자동으로 포함됩니다.
 
 ## DB와 요청 로그 고르기
 
@@ -237,12 +243,12 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 | 필요한 기록 | 선택 방법 | 어디서 확인하나요? |
 | --- | --- | --- |
-| 앱 실행과 오류 로그 | `logging`을 선택하고 요청 로그는 자동 | Log4j2 콘솔·파일. `web`과 함께 쓰면 요청 ID, MyBatis와 함께 쓰면 개발 환경에서 SQL 진단 가능 |
+| 앱 실행과 오류 로그 | 기본 제공 | Log4j2 콘솔·파일, Trace ID와 MyBatis 개발 환경 SQL 진단 |
 | 누가 로그인하고 메뉴를 사용했는지 | `audit` | 회원 DB에 남긴 활동 이력과 통계, `/admin/audit.html` |
 | 한 서버에서 요청별 소요 시간과 오류 추적 | 파일 · `--log-store file` | 서버별 파일 인덱스, `/admin/logs.html` |
 | 여러 서버의 요청을 같은 DB에서 조회 | DB · `--log-store db` | 업무 DB에 모은 요청 기록, `/admin/logs.html` |
 
-요청 로그 저장소를 직접 지정하면 `logging`과 `audit`, 회원·메뉴 관리까지 추가됩니다. **자동**은 두 모듈이 모두 포함된 경우에만 파일 방식을 사용합니다. `audit`이 없는 앱에서 일반 파일 로그만 필요하면 `logging`을 고르고 저장소는 자동으로 두세요. 첨부파일의 `file` 모듈과 요청 로그의 `--log-store file`은 서로 다른 설정입니다.
+요청 이력 저장소를 지정하면 `audit`, 회원·메뉴 관리까지 추가됩니다. 저장소를 생략하면 별도 검색 인덱스는 생성하지 않습니다. 기존 `logging` 직접 선택과 `audit` 조합은 파일 방식을 유지합니다.
 
 0.1.44 이후 생성한 앱은 파일 요청 로그를 `<GM_LOG_INDEX_PATH>/<환경>/<노드>/index-v1`에 시간대별 ZIP 파일로 나눠 저장합니다. 파일 하나에 최대 512건이 들어갑니다. 이전 Lucene 인덱스를 계속 조회해야 한다면 0.1.43 앱과 기존 저장소를 별도로 보관하세요.
 
@@ -250,7 +256,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 [API와 화면](#api와-화면-구성) · [인증과 관리자](#인증과-관리자-기능) · [업무와 협업](#업무-화면과-협업) · [운영과 외부 연동](#운영과-외부-연동) · [추가 설정](#선택-후-별도-준비가-필요한-기능)
 
-**자동 포함** 열은 각 모듈이 직접 요구하는 모듈입니다. 해당 행을 따라가면 함께 생성되는 기능을 모두 알 수 있습니다. 표의 **—**는 직접 요구하는 다른 모듈이 없다는 뜻입니다. 화면 경로는 실행한 앱의 기본 주소 `http://127.0.0.1:8080` 뒤에 붙이세요. 계정과 메뉴 권한에 따라 접근할 수 있는 화면이 달라집니다.
+`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 36개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
 
 ### API와 화면 구성
 
@@ -268,7 +274,8 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `javascript` | 공통 JavaScript | Fetch 요청, 폼 검증, 모달·알림·확인창, 페이지 이동 | `web` |
 | `grid` | 공통 Grid | 표 정렬·페이징·행 선택·편집, 엑셀 업로드와 다운로드 | `javascript`, `style` |
 | `editor` | Mongle Editor (WYSIWYG Editor) | 문서·HTML 편집, 표·수식·이미지 삽입과 문서 변환, `/mongle-editor/index.html` | `web` |
-| `logging` | 로그 관리 (Log4j2) | 환경별 출력·보관 설정, 민감 정보 마스킹 | — |
+| `logging` | 기본 로그 관리 (Log4j2) | 환경별 출력·보관, Trace ID, 민감 정보 마스킹 | — |
+| `core-security` | 기본 Spring Security | 인증과 권한 검사, CSRF, API와 HTML 실패 응답 | `api` |
 
 ### 인증과 관리자 기능
 
@@ -328,7 +335,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | 실행 예제와 필요한 환경 변수 확인 | `README.md` |
 | 라이브러리 버전과 빌드 설정 | `pom.xml` |
 | 업무 처리 로직과 자동화 테스트 | `src/main/java`, `src/test` |
-| 서버 포트와 DB 설정 | `src/main/resources/application.properties` |
+| 서버 포트와 DB 설정 | `src/main/resources/application.yml` |
 | Thymeleaf 화면과 정적 리소스 | `src/main/resources/templates`, `src/main/resources/static` |
 | MyBatis SQL | `src/main/resources/mapper` |
 
