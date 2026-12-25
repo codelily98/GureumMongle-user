@@ -14,6 +14,7 @@
 
 | 파일 | Spring Starter Project 선택 항목 |
 | --- | --- |
+| `GureumMongle-offline-0.2.1-standard.zip` | 공개 **205종**. Boot 4.2.1에서 187종, 4.1.4에서 200종, 4.0.11에서 198종. 고위험 의존성 패치와 선택 항목별 잔여 위험 목록 포함 |
 | `GureumMongle-offline-0.2.0-standard.zip` | 공개 **205종**. Boot 4.2.1에서 187종, 4.1.4에서 200종, 4.0.11에서 198종. 잔여 위험 검토 필요 |
 | `GureumMongle-offline-0.2.0-secure.zip` | **189종**. Boot 4.2.1에서 175종, 4.1.4에서 184종, 4.0.11에서 182종. POM 포함 검사 |
 | `GureumMongle-offline-0.1.37-review.zip` | 일반판과 같은 199종 |
@@ -24,6 +25,12 @@
 | `GureumMongle-offline-0.1.42-airgap.zip` | **189종**. Eclipse m2e와 JVM의 경고 검사, REST Docs용 JRuby 10.1.3.1, 빌드 프로세스별 호환 옵션을 적용합니다. |
 | `GureumMongle-offline-0.1.43-airgap.zip` | **189종**. 도메인 기능 40개를 함께 선택해 Eclipse의 Problems와 애플리케이션 경고까지 검사합니다. |
 | `GureumMongle-offline-0.1.44-airgap.zip` | **189종**. 새 프로젝트에서 파일 요청 로그를 선택하면 JDK와 기존 Jackson으로 인덱스를 만듭니다. |
+
+**0.2.1 Standard**는 공개 205종을 유지하면서 선택 의존성과 빌드 플러그인까지 Critical·High 패치 범위를 넓혔습니다. 설치 ZIP의 `security/standard-by-dependency.md`에서 사용할 항목과 공통 도구의 잔여 위험을 검토하세요. **Critical·High 0건이 필수인 환경에서는 이 판을 반입하지 마세요.** 이전 설치와 분리된 새 경로에 압축을 풀고 `setup.bat`을 실행하세요. 기존 프로젝트의 POM은 자동 변경되지 않습니다.
+
+- Vaadin은 개발 모드를 유지하고 구버전 LZ4를 포함한 Copilot Java 부가 도구를 제외했습니다.
+- JTE는 Java 템플릿을 지원합니다. Kotlin 컴파일러는 포함하지 않습니다.
+- Azure Support는 Azure 자동 설정과 BOM을 제공합니다. 외부 Azure Container Apps 배포 플러그인은 제외했습니다. 클라우드 배포는 별도로 승인된 배포 환경에서 진행하세요.
 
 **0.2.0은 반입 기준에 따라 한 판을 선택하세요.** Standard와 Secure의 설치 폴더, Eclipse 작업 공간과 Maven 저장소를 분리하세요. 기존 설치 위에 덮어쓰면 다른 판의 라이브러리가 섞일 수 있습니다. 두 판 모두 상용 Tanzu 8종은 포함하지 않습니다.
 
