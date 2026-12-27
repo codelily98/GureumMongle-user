@@ -81,6 +81,7 @@
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
 | 역할별 메뉴가 있는 관리자 앱 | `menu,login-ui` | 둘 다 자동 | 메뉴 등록과 역할별 노출·접근 설정 |
 | 테이블에서 업무 화면 만들기 | `crud` | 둘 다 자동 | 생성 앱 README의 고객 관리 실습으로 화면과 테스트 생성 |
+| 신청 양식과 단계별 승인 절차 만들기 | `workflow` | 둘 다 자동 | `/workflow.html`에서 양식을 설계하고 게시한 뒤 다른 계정으로 신청 |
 | DB 버전과 배포 SQL 관리 | `db-migration` | 둘 다 자동 | `.\ops\Invoke-Database.ps1 plan`으로 미적용 파일 확인 |
 | 다국어 관리자 앱 | `i18n,login-ui` | 둘 다 자동 | 브라우저별 언어 선택, `/i18n.html`에서 번역 사전 관리 |
 | 조직도와 부서 자료실 | `organization,login-ui` | 둘 다 자동 | `/organization.html`에서 소속 발령과 부서 자료 공유 |
@@ -229,22 +230,23 @@ $app = 'C:\work\company-site'
 
 새 프로젝트에서는 사용할 업무 모듈을 직접 고르세요. **자동 포함** 열에는 각 모듈이 직접 요구하는 기능을 표시합니다. 예를 들어 `notification`은 공통코드·첨부파일·편집기를 추가합니다. 게시글이나 댓글에 대한 알림이 필요하면 `board,notification`을 선택합니다. 공통으로 필요한 회원·메뉴 관리는 한 번만 생성됩니다.
 
-`website`와 `crud`에는 로그인 화면이 포함됩니다. 다른 예제에서 구름몽글 로그인 화면을 사용하려면 아래 조합에 `login-ui`를 추가하세요.
+`website`, `crud`, `workflow`에는 로그인 화면이 포함됩니다. 다른 예제에서 구름몽글 로그인 화면을 사용하려면 아래 조합에 `login-ui`를 추가하세요.
 
 | 원하는 연동 | 함께 고를 모듈 |
 | --- | --- |
 | 부서별 게시판과 일정, 대시보드에서 알림 확인 | `organization,board,calendar,dashboard`. 역할별 조회 범위도 설정하려면 `organization` 대신 `data-scope`를 고릅니다. |
 | 결재 기한과 승인된 휴가를 캘린더에 표시 | `approval,calendar`. 결재 후속 업무와 마감 일정까지 관리하려면 `task,calendar`를 고릅니다. |
+| 신청 절차에 전자결재와 업무 배정 연결 | `workflow,task`. `task`가 `approval`과 `notification`을 함께 가져옵니다. 결재까지만 필요하면 `workflow,approval`, 내부 단계에 알림만 추가하려면 `workflow,notification`을 고릅니다. |
 | 업무·배치·리포트를 통합검색하고 위젯 표시 | `report,search,dashboard`. `report`가 `scheduler`, `task`, `board`를 포함합니다. |
 | 계정별 표시 언어와 업무별 기본값 | `i18n,preference`로 언어를 저장합니다. 업무별 기본값은 해당 업무와 `system-config`를 추가합니다. 예를 들어 검색 정렬은 `preference,search,system-config`입니다. |
 | 도움말 센터에서 문서 즐겨찾기와 최근 발행 위젯 사용 | `help,preference,search,dashboard`. 문서 즐겨찾기는 통합검색 권한과 검색 대상 설정을 따릅니다. |
 | 문서 메일 발송과 리포트 정기 발송 | `document,messaging,report`. 문서만 작성·출력한다면 `document`로 충분합니다. |
 | 외부 API 연계와 관리 화면에서의 정책 변경 | `integration,system-config`. 예약 실행에는 자동으로 포함되는 `scheduler`를 사용합니다. |
 
-**전체 업무 기능을 시험할 때** 아래 명령은 36개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
+**전체 업무 기능을 시험할 때** 아래 명령은 37개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
 
 ```powershell
-.\starter.cmd --name full-portal --package kr.example.full --modules "calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website" --log-store file --output "C:\work"
+.\starter.cmd --name full-portal --package kr.example.full --modules "calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website,workflow" --log-store file --output "C:\work"
 ```
 
 기존 앱에 `--add` 또는 `--upgrade`를 적용하면 이전에 자동 포함되었던 모듈이 선택 기능으로 바뀌어도 유지됩니다. [기존 앱에 모듈 추가하기](#기존-앱에-모듈-추가하기)에서 먼저 변경 목록을 확인하세요.
@@ -280,7 +282,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 [API와 화면](#api와-화면-구성) · [인증과 관리자](#인증과-관리자-기능) · [업무와 협업](#업무-화면과-협업) · [운영과 외부 연동](#운영과-외부-연동) · [추가 설정](#선택-후-별도-준비가-필요한-기능)
 
-`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 36개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
+`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 37개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
 
 ### API와 화면 구성
 
@@ -291,7 +293,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `api` | 공통 API 응답 및 예외 처리 | JSON 응답 형식, 업무 오류 코드, API와 화면 예외 처리 분리 | `web` |
 | `mybatis` | 구름몽글 MyBatis | JDBC 연결, XML 매퍼, DB별 SQL과 날짜 조회 예제 | — |
 | `db-migration` | DB 버전 및 변경 관리 | 모듈별 버전 SQL 계획·검증·적용, 기존 DB 기준과 변경 이력 | `mybatis` |
-| `crud` | 업무 화면 자동 생성기 | 테이블에서 목록·검색·등록·수정·삭제, 메뉴 권한, 엑셀과 테스트 생성 | `menu`, `login-ui`, `db-migration` |
+| `crud` | 업무 화면 자동 생성기 | Eclipse에서 열 순서·입력 폭 미리보기와 편집, 테이블에서 목록·검색·등록·수정·삭제, 메뉴 권한, 엑셀과 테스트 생성 | `menu`, `login-ui`, `db-migration` |
 | `utils` | 구름몽글 유틸 | 날짜·JSON·자료형 변환, 숫자·연락처 서식, 개인정보 마스킹 | — |
 | `thymeleaf` | Thymeleaf | 서버에서 HTML 렌더링, 재사용할 화면 조각 | `web` |
 | `style` | 공통 스타일 (SCSS) | 반응형 레이아웃, 테마 변수, 표·폼·모달 스타일과 SCSS 빌드 | `web` |
@@ -326,6 +328,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `data-scope` | 공통 데이터 접근 권한 및 조회 범위 관리 | 본인·부서·하위 부서·전체 조회 범위, 역할 정책과 회원 예외, `/data-scope.html` | `organization` |
 | `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `notification`, `editor` |
 | `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval`, `editor` |
+| `workflow` | 업무 프로세스 설계 및 처리 | 신청 양식과 조건별 승인·처리 단계 설계, 버전별 게시, 신청과 진행 이력 확인, `/workflow.html` | `menu`, `login-ui` |
 | `search` | 공통 통합검색 관리 | 설치한 업무의 원문 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `data-scope` |
 
 ### 운영과 외부 연동
@@ -345,6 +348,9 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 ### 선택 후 별도 준비가 필요한 기능
 
+- **업무 프로세스** — `workflow`를 고르고 관리자로 `/workflow.html`에서 **프로세스 설계**를 엽니다. 신청 양식과 담당자별 단계를 정한 뒤 **초안 저장 → 게시**를 누르세요. 승인자와 다른 계정으로 **내 업무 → 새 신청**을 열어 진행하세요. `notification`이 있으면 배정과 처리 결과를 알림함에서도 확인할 수 있습니다.
+- **전자결재·업무 관리 연동** — 첫 단계가 전자결재나 업무 관리 연동이면 신청과 동시에 결재 문서나 업무가 생성됩니다. 이후 연동 단계에서는 신청자가 **내 신청**에서 해당 건을 열고 **연동 건 생성**을 누릅니다. 업무 관리에서는 담당자가 처리한 업무를 신청자가 완료로 바꿉니다. 결재나 업무가 끝나면 신청자가 **처리 결과 확인**을 눌러 결과를 반영합니다.
+- **Eclipse에서 화면 배치 편집** — `crud` 앱을 빌드하고 중지한 뒤 프로젝트를 우클릭해 **구름몽글 → 업무 화면 생성**을 엽니다. 테이블을 선택하고 행을 끌거나 `Alt+↑`, `Alt+↓`로 순서를 바꿉니다. 미리보기에서 항목을 선택해 **목록 표시**와 **입력 폭**을 조정하세요. DB와 엑셀의 열 순서는 유지됩니다.
 - **업무 화면** — `crud`를 고르고 앱의 README에 따라 빌드와 DB 연결을 준비합니다. `.\ops\New-Screen.ps1 -Table customer -Title '고객 관리' -Preview`로 확인하고 `-Preview`를 빼면 소스가 생성됩니다. 단독으로 표를 만들려면 `grid`를, 대용량 엑셀 작업 큐까지 쓰려면 `grid,mybatis`를 고르세요.
 - **DB 변경 관리** — `db-migration`의 `New-Migration.ps1`로 버전 SQL을 만들고 `Invoke-Database.ps1 plan`으로 순서를 확인합니다. 적용에는 `apply -ConfirmChange`가 필요합니다. 앱 시작이나 모듈 업데이트 시 버전 SQL은 자동 실행되지 않습니다.
 - **저장소** — `file`의 기본값은 로컬입니다. NAS는 마운트 경로를 지정합니다. `file-s3`를 추가해도 버킷을 사용하려면 `GM_FILES_STORAGE=s3`와 버킷·리전·접근 권한을 설정해야 합니다.
