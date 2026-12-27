@@ -96,6 +96,8 @@ $hash = Read-Host '별도로 받은 ZIP의 SHA-256'
 
 인수인계 보고서 `HANDOVER.md`에 빌드 결과와 배포·복구 점검 항목이 있습니다. 실제 운영 서버에 자동으로 반영하지 않습니다. 기존 앱은 업데이트로 도구를 추가할 수 있습니다. 자세한 옵션과 홈페이지 전용 절차는 생성 앱의 `ops/APP-RELEASE.md`를 확인하세요.
 
+교체 전에 `ops/Save-AppRelease.ps1`로 검증한 이전 배포본을 보관하고, 보관 폴더의 `release.json` 해시를 별도로 기록하세요. `ops/Compare-AppRelease.ps1`로 두 버전을 비교하고 `ops/Test-AppRollback.ps1`로 새 폴더에 복원해 파일별로 검증합니다. `-Report`로 Markdown이나 JSON 보고서를 남길 수 있습니다. 운영 서비스와 DB는 바뀌지 않습니다.
+
 ## Eclipse에서 오프라인 빌드하기
 
 프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
