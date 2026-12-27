@@ -79,6 +79,23 @@
 
 자동화할 때는 설치 전 명령에 `-Json -Strict`, 설치 후 명령에 `--json --strict`를 붙이세요. JSON 출력과 엄격 모드는 각각 선택할 수 있습니다. 기본 종료 코드는 오류가 있으면 `1`, 그 외에는 `0`입니다. 엄격 모드에서는 경고만 있어도 `1`입니다. 전이 의존성까지 확인하려면 앱 폴더에서 `.\mvnw.cmd -o clean verify`를 실행하세요.
 
+## 앱 배포와 인수인계
+
+새로 만든 앱의 `pom.xml`이 있는 폴더에서 실행하세요. 선택한 JAR 또는 WAR를 Maven으로 다시 빌드하고 검증한 뒤 새 폴더나 ZIP에 담습니다.
+
+```powershell
+.\ops\New-AppRelease.ps1 -Destination .\releases\r1.zip -Offline
+```
+
+전달받는 쪽은 별도로 받은 ZIP의 SHA-256과 신뢰하는 검증 도구를 사용합니다.
+
+```powershell
+$hash = Read-Host '별도로 받은 ZIP의 SHA-256'
+.\ops\Test-AppRelease.ps1 -Path .\releases\r1.zip -ExpectedSha256 $hash
+```
+
+인수인계 보고서 `HANDOVER.md`에 빌드 결과와 배포·복구 점검 항목이 있습니다. 실제 운영 서버에 자동으로 반영하지 않습니다. 기존 앱은 업데이트로 도구를 추가할 수 있습니다. 자세한 옵션과 홈페이지 전용 절차는 생성 앱의 `ops/APP-RELEASE.md`를 확인하세요.
+
 ## Eclipse에서 오프라인 빌드하기
 
 프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
