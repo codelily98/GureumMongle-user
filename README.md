@@ -76,6 +76,7 @@
 | DB 없이 SMTP 메일 발송 | `mail` | 둘 다 자동 | `SmtpTransport.sendText`로 수신자 한 명에게 보낼 메일 작성 |
 | 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | Spring MVC와 공통 응답·예외 처리, Spring Security, Log4j2, 테스트 |
 | 인사 API | 선택 안 함 | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
+| [API 명세 생성과 변경 검사](#api-명세-만들고-변경-검사하기) | `api-docs` | 둘 다 자동 | OpenAPI 문서와 HTTP 요청 예제 생성, GET 응답과 기준 명세 확인 |
 | PostgreSQL을 쓰는 JSON API | 선택 안 함 | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
 | 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
@@ -243,10 +244,10 @@ $app = 'C:\work\company-site'
 | 문서 메일 발송과 리포트 정기 발송 | `document,messaging,report`. 문서만 작성·출력한다면 `document`로 충분합니다. |
 | 외부 API 연계와 관리 화면에서의 정책 변경 | `integration,system-config`. 예약 실행에는 자동으로 포함되는 `scheduler`를 사용합니다. |
 
-**전체 업무 기능을 시험할 때** 아래 명령은 37개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
+**전체 업무 기능을 시험할 때** 아래 명령은 38개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
 
 ```powershell
-.\starter.cmd --name full-portal --package kr.example.full --modules "calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website,workflow" --log-store file --output "C:\work"
+.\starter.cmd --name full-portal --package kr.example.full --modules "api-docs,calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website,workflow" --log-store file --output "C:\work"
 ```
 
 기존 앱에 `--add` 또는 `--upgrade`를 적용하면 이전에 자동 포함되었던 모듈이 선택 기능으로 바뀌어도 유지됩니다. [기존 앱에 모듈 추가하기](#기존-앱에-모듈-추가하기)에서 먼저 변경 목록을 확인하세요.
@@ -282,7 +283,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 [API와 화면](#api와-화면-구성) · [인증과 관리자](#인증과-관리자-기능) · [업무와 협업](#업무-화면과-협업) · [운영과 외부 연동](#운영과-외부-연동) · [추가 설정](#선택-후-별도-준비가-필요한-기능)
 
-`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 37개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
+`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 38개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
 
 ### API와 화면 구성
 
@@ -291,6 +292,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `website` | 홈페이지 및 콘텐츠 관리 | 반응형 회사소개·사업안내, 공지사항 발행, 비회원 문의 접수와 관리자 문의함, [실행 예제](#홈페이지-만들고-수정하기) | `admin-ui`, `login-ui`, `editor` |
 | `web` | 웹 API | Spring MVC, 요청값 검증, `GET /api/hello` | — |
 | `api` | 공통 API 응답 및 예외 처리 | JSON 응답 형식, 업무 오류 코드, API와 화면 예외 처리 분리 | `web` |
+| `api-docs` | API 명세 및 테스트 자동화 | [OpenAPI 명세와 HTML 문서 생성](#api-명세-만들고-변경-검사하기), HTTP 요청 예제, GET 응답 검사와 변경 비교 | — |
 | `mybatis` | 구름몽글 MyBatis | JDBC 연결, XML 매퍼, DB별 SQL과 날짜 조회 예제 | — |
 | `db-migration` | DB 버전 및 변경 관리 | 모듈별 버전 SQL 계획·검증·적용, 기존 DB 기준과 변경 이력 | `mybatis` |
 | `crud` | 업무 화면 자동 생성기 | Eclipse에서 열 순서·입력 폭 미리보기와 편집, 테이블에서 목록·검색·등록·수정·삭제, 메뉴 권한, 엑셀과 테스트 생성 | `menu`, `login-ui`, `db-migration` |
@@ -345,6 +347,15 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `menu` |
 | `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 브라우저별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `menu` |
 | `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `common-code`, `editor` |
+
+### API 명세 만들고 변경 검사하기
+
+**API 명세 및 테스트 자동화**(`api-docs`)를 선택하고 생성한 앱의 `pom.xml`이 있는 폴더에서 `.\ops\Export-Api.ps1`을 실행하세요. 오프라인 의존성이 준비되어 있으면 `-Offline`을 덧붙입니다. 테스트가 로컬 임시 포트에서 앱을 실행하므로 서버를 미리 시작할 필요가 없습니다. 운영 앱에는 문서 조회 경로가 추가되지 않습니다.
+
+1. `target/api-docs/index.html`에서 `GET /api/hello`를 찾습니다. 같은 폴더의 `openapi.json`은 OpenAPI 명세이고 `requests.http`는 직접 실행할 요청 예제입니다.
+2. `src/test/resources/apidocs/checks.json`에 자동 실행할 GET 요청과 기대하는 상태 코드·JSON 값을 지정합니다. 기본 예제는 `/api/hello?name=API`의 상태 코드가 `200`이고 `/data/message`가 `안녕하세요, API!`인지 확인합니다. 이름에 공백만 보낸 경우에는 `400`을 확인합니다.
+3. 첫 명세를 검토한 뒤 `.\ops\Export-Api.ps1 -SaveBaseline`으로 `ops/api-baseline.json`을 저장하고 앱 소스와 함께 버전 관리하세요.
+4. API를 수정한 뒤 기본 명령을 다시 실행하면 `target/api-docs/changes.txt`에 차이가 표시됩니다. `.\ops\Export-Api.ps1 -Check`는 기준 파일이 없거나 API에 차이가 있으면 실패합니다. 변경을 검토하고 기준을 교체할 때만 `-SaveBaseline -Force`를 함께 사용하세요.
 
 ### 선택 후 별도 준비가 필요한 기능
 
