@@ -114,6 +114,7 @@ $hash = Read-Host '별도로 받은 ZIP의 SHA-256'
 | 기본 프로젝트 | 선택 안 함 | 둘 다 자동 | Spring MVC와 공통 응답·예외 처리, Spring Security, Log4j2, 테스트 |
 | 인사 API | 선택 안 함 | 둘 다 자동 | `GET /api/hello`와 입력값 검증 |
 | [API 명세 생성과 변경 검사](#api-명세-만들고-변경-검사하기) | `api-docs` | 둘 다 자동 | OpenAPI 문서와 HTTP 요청 예제 생성, GET 응답과 기준 명세 확인 |
+| [운영 상태 점검과 보고서 저장](#운영-상태-점검하기) | `monitoring,login-ui` | 둘 다 자동 | 앱 준비 상태 점검, 관리자 로그인 후 `/admin/monitoring.html`에서 오류와 지연 확인 |
 | PostgreSQL을 쓰는 JSON API | 선택 안 함 | `--db postgresql` | 공통 응답·예외 처리와 MyBatis 매퍼 |
 | 자체 프런트엔드가 있는 회원 서비스 | `security` | `--db h2` | DB 회원·세션 인증 API. 로그인 화면은 직접 구현 |
 | 로그인과 회원·역할 관리 | `admin-ui,login-ui` | 둘 다 자동 | `/login.html`에서 로그인 후 `/admin/index.html` |
@@ -278,13 +279,14 @@ $app = 'C:\work\company-site'
 | 업무·배치·리포트를 통합검색하고 위젯 표시 | `report,search,dashboard`. `report`가 `scheduler`, `task`, `board`를 포함합니다. |
 | 계정별 표시 언어와 업무별 기본값 | `i18n,preference`로 언어를 저장합니다. 업무별 기본값은 해당 업무와 `system-config`를 추가합니다. 예를 들어 검색 정렬은 `preference,search,system-config`입니다. |
 | 도움말 센터에서 문서 즐겨찾기와 최근 발행 위젯 사용 | `help,preference,search,dashboard`. 문서 즐겨찾기는 통합검색 권한과 검색 대상 설정을 따릅니다. |
+| 관리자 포털에서 운영 상태 확인 | `monitoring,admin-ui,login-ui`. 화면별 도움말도 필요하면 `help`를 추가합니다. |
 | 문서 메일 발송과 리포트 정기 발송 | `document,messaging,report`. 문서만 작성·출력한다면 `document`로 충분합니다. |
 | 외부 API 연계와 관리 화면에서의 정책 변경 | `integration,system-config`. 예약 실행에는 자동으로 포함되는 `scheduler`를 사용합니다. |
 
-**전체 업무 기능을 시험할 때** 아래 명령은 38개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
+**전체 업무 기능을 시험할 때** 아래 명령은 39개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
 
 ```powershell
-.\starter.cmd --name full-portal --package kr.example.full --modules "api-docs,calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website,workflow" --log-store file --output "C:\work"
+.\starter.cmd --name full-portal --package kr.example.full --modules "api-docs,calendar,crud,dashboard,document,file-s3,help,integration,messaging,monitoring,preference,report,search,system-config,utils,website,workflow" --log-store file --output "C:\work"
 ```
 
 기존 앱에 `--add` 또는 `--upgrade`를 적용하면 이전에 자동 포함되었던 모듈이 선택 기능으로 바뀌어도 유지됩니다. [기존 앱에 모듈 추가하기](#기존-앱에-모듈-추가하기)에서 먼저 변경 목록을 확인하세요.
@@ -320,7 +322,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 [API와 화면](#api와-화면-구성) · [인증과 관리자](#인증과-관리자-기능) · [업무와 협업](#업무-화면과-협업) · [운영과 외부 연동](#운영과-외부-연동) · [추가 설정](#선택-후-별도-준비가-필요한-기능)
 
-`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 38개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
+`web`·`api`·`logging`·`core-security`는 기본 제공되며 `mybatis`는 DB와 관련 의존성에 따라 적용됩니다. 나머지 39개 항목은 선택형입니다. **자동 포함** 열을 따라가면 선행 모듈을 확인할 수 있습니다. 앱의 기본 주소는 `http://127.0.0.1:8080`입니다.
 
 ### API와 화면 구성
 
@@ -351,6 +353,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `admin-ui` | 관리자용 회원·권한 관리 화면 | 회원 검색·등록·수정과 역할 부여, `/admin/index.html` | `security`, `mybatis`, `thymeleaf`, `grid` |
 | `menu` | 메뉴 관리 | 메뉴 트리와 역할별 노출·접근·기능 권한, `/admin/menus.html`과 `/menus.html` | `admin-ui` |
 | `audit` | 접속 및 사용자 활동 이력 | 로그인·메뉴 접근·기능 사용 이력과 통계, `/admin/audit.html` | `menu` |
+| `monitoring` | 운영 모니터링 | [앱 상태 점검](#운영-상태-점검하기), 관리자용 요청·오류·자원 현황과 상태 변경 이력, `/admin/monitoring.html` | `security` |
 
 ### 업무 화면과 협업
 
@@ -384,6 +387,20 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `menu` |
 | `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 브라우저별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `menu` |
 | `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `common-code`, `editor` |
+
+### 운영 상태 점검하기
+
+**운영 모니터링**(`monitoring`)을 선택하면 `security`가 자동으로 포함됩니다. 기본 앱에는 점검 경로가 없습니다. 실행 중인 앱의 `GET /api/monitoring/live`와 `GET /api/monitoring/ready`는 로그인 없이 앱이 살아 있는지와 요청을 처리할 준비가 됐는지 각각 알려 줍니다. 두 응답은 `status` 값으로 `UP` 또는 `DOWN`만 공개합니다. 공개 점검 경로를 끄려면 앱 시작 전에 `GM_MONITOR_PROBES=false`를 설정하세요.
+
+생성한 앱 폴더에서 다음 명령을 실행하면 두 주소를 5초 간격으로 세 번 확인합니다. 배포한 서버를 점검할 때는 `-BaseUrl`을 해당 앱의 주소로 바꾸세요.
+
+```powershell
+.\ops\Test-AppHealth.ps1 -BaseUrl 'http://127.0.0.1:8080' -Count 3 -IntervalSeconds 5 -Report .\health-01.json -Json
+```
+
+`-Report`에는 새 JSON 파일명을 지정하세요. `-Json`은 콘솔에도 JSON을 출력합니다. 한 번이라도 `DOWN`이면 종료 코드 1을 반환합니다. 응답 지연 경고(`WARNING`)에도 실패하려면 `-Strict`를 추가하세요.
+
+관리자 계정으로 로그인해 `/admin/monitoring.html`에서 최근 60초의 요청 수·5xx 비율·응답 시간, JVM 힙·가동 시간·스레드 수, 디스크와 사용 중인 DB 상태를 확인하세요. `login-ui`가 없다면 같은 브라우저에서 세션 로그인 API로 먼저 로그인합니다. 화면과 `GET /api/admin/monitoring`은 `ROLE_ADMIN`과 `admin:read`가 모두 필요합니다. 상태 변경 이력은 앱을 재시작하면 사라지므로 필요한 보고서는 미리 저장하세요.
 
 ### API 명세 만들고 변경 검사하기
 
