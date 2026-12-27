@@ -56,9 +56,29 @@
 
 0.1.38 검토판에 남아 있는 Guava의 [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94)는 해당 ZIP의 `security/transfer-risks.json`에 기록돼 있습니다. CVE 0건이 반입 조건이면 0.1.37과 0.1.38은 반입하지 마세요.
 
-승인받은 ZIP의 SHA-256을 배포처가 제공한 값과 대조하고 전체를 새 폴더에 풀어 **폴더 안의 `setup.bat`**을 실행하세요. 이전 설치 폴더나 Maven 캐시를 재사용하지 마세요. 갱신할 때도 심사를 마친 ZIP을 별도 경로에 설치하세요.
+승인받은 ZIP의 SHA-256을 배포처가 제공한 값과 대조하고 전체를 새 폴더에 푸세요. 필요하면 [설치 전 점검](#설치-전후-진단하기)으로 누락 파일을 확인하세요. 해당 판의 안내에 따라 `GureumMongle.exe` 또는 `setup.bat`을 실행하세요. 이전 설치 폴더나 Maven 캐시를 재사용하지 마세요. 갱신할 때도 심사를 마친 ZIP을 별도 경로에 설치하세요.
 
 <!-- starter-selection -->
+## 설치 전후 진단하기
+
+새 배포본의 두 진단 도구는 설치 파일과 프로젝트를 읽기만 합니다. 설치 폴더에서 PowerShell을 열고 필요한 명령을 실행하세요.
+
+**설치 전**에는 JDK 없이 Windows PowerShell 5.1로 `.\scripts\diagnose-offline.ps1`을 실행할 수 있습니다. 기본 검사는 폴더 구조, 여유 공간, 파일 누락과 필수 파일의 SHA-256을 확인합니다. 대형 ZIP을 포함한 배포 목록 전체를 대조하려면 `-Full`을 추가하세요. 이전 배포본은 최신 스크립트에 `-Home`으로 압축을 푼 폴더를 지정합니다.
+
+```powershell
+.\scripts\diagnose-offline.ps1 -Home 'D:\GM-old' -Full
+```
+
+**설치 후**에는 `.\starter.cmd --diagnose`로 JDK, Maven Wrapper와 저장소를 확인합니다. 다음 옵션은 따로 또는 함께 사용할 수 있습니다.
+
+| 옵션 | 확인하는 내용 |
+| --- | --- |
+| `--project "C:\work\demo"` | 앱의 POM, 직접 의존성·플러그인 캐시, 생성 기록과 로컬 변경 |
+| `--verify-pack ".\GureumMongle-maven-repository.zip"` | Maven 저장소 팩과 설치 캐시 대조. ZIP 옆에 같은 이름 뒤에 `.sha256`을 붙인 파일도 필요합니다. |
+| `--build-log "C:\work\build.log"` | 빌드 로그의 마지막 4 MiB에서 오류 원인 확인. UTF-8 또는 BOM이 있는 UTF-16을 사용하세요. |
+
+자동화할 때는 설치 전 명령에 `-Json -Strict`, 설치 후 명령에 `--json --strict`를 붙이세요. JSON 출력과 엄격 모드는 각각 선택할 수 있습니다. 기본 종료 코드는 오류가 있으면 `1`, 그 외에는 `0`입니다. 엄격 모드에서는 경고만 있어도 `1`입니다. 전이 의존성까지 확인하려면 앱 폴더에서 `.\mvnw.cmd -o clean verify`를 실행하세요.
+
 ## Eclipse에서 오프라인 빌드하기
 
 프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
