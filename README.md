@@ -98,6 +98,8 @@ $hash = Read-Host '별도로 받은 ZIP의 SHA-256'
 
 교체 전에 `ops/Save-AppRelease.ps1`로 검증한 이전 배포본을 보관하고, 보관 폴더의 `release.json` 해시를 별도로 기록하세요. `ops/Compare-AppRelease.ps1`로 두 버전을 비교하고 `ops/Test-AppRollback.ps1`로 새 폴더에 복원해 파일별로 검증합니다. `-Report`로 Markdown이나 JSON 보고서를 남길 수 있습니다. 운영 서비스와 DB는 바뀌지 않습니다.
 
+`ops/Test-AppDeployment.ps1`에 배포 전에는 `-Phase Before`, 배포 후에는 `-Phase After`와 `-BaseUrl`을 지정하세요. 두 단계 모두 현재·이전 배포본의 SHA-256과 롤백 준비 상태를 확인합니다. 배포 후에는 `monitoring`의 생존·준비 상태 또는 `-CheckPath`로 지정한 공개 경로의 HTTP 응답도 보고서에 기록합니다. 판정이 `PASS`일 때만 다음 작업으로 넘어가려면 `-Strict`를 사용하고 종료 코드가 0인지 확인하세요.
+
 ## Eclipse에서 오프라인 빌드하기
 
 프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
