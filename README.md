@@ -86,9 +86,13 @@
 | 조직도와 부서 자료실 | `organization,login-ui` | 둘 다 자동 | `/organization.html`에서 소속 발령과 부서 자료 공유 |
 | 첨부파일이 있는 사내 공지 게시판 | `board,login-ui` | 둘 다 자동 | 공지 등록, 첨부, 게시글·댓글 관리 |
 | 부서별 전자결재 | `approval,login-ui` | 둘 다 자동 | 조직·조회 범위 설정, 결재선 지정과 상신 |
-| 결재 후속 업무까지 추적하는 팀 포털 | `task,login-ui` | 둘 다 자동 | 업무 배정과 칸반, 일정, 대시보드 |
+| 결재 후속 업무까지 추적하는 팀 포털 | `task,login-ui` | 둘 다 자동 | 업무 배정과 칸반, 결재 문서 연결 |
+| 팀 일정과 업무 위젯을 함께 쓰는 포털 | `task,calendar,dashboard,login-ui` | 둘 다 자동 | 할 일과 마감 일정을 확인하고 위젯 배치 변경 |
+| 게시글과 댓글에 알림이 있는 게시판 | `board,notification,login-ui` | 둘 다 자동 | 게시글과 공지, 받은 알림 확인 |
+| 계정별 시작 화면과 메뉴 즐겨찾기 | `preference,login-ui` | 둘 다 자동 | `/preferences.html`에서 시작 메뉴 지정과 최근 메뉴 관리 |
 | 여러 서버의 요청 로그를 한곳에서 조회 | `login-ui` | `--db postgresql --log-store db` | 관리자로 `/admin/logs.html`에서 요청 검색 |
-| 다국어·도움말까지 갖춘 업무 포털 | `help,login-ui` | 둘 다 자동 | `/help.html`에서 검색하고 `/help-admin.html`에서 발행 |
+| 다국어 도움말 센터 | `help,login-ui` | 둘 다 자동 | `/help.html`에서 검색하고 `/help-admin.html`에서 발행 |
+| 도움말 원문 즐겨찾기와 통합검색 | `help,preference,search,login-ui` | 둘 다 자동 | 통합검색이 허용한 발행본의 별표로 즐겨찾기 추가 |
 
 ### 생성한 앱에서 기능을 배우고 바꾸기
 
@@ -223,10 +227,27 @@ $app = 'C:\work\company-site'
 
 ### 선택 범위를 정하는 법
 
-- **필요한 최종 기능만 고릅니다.** 예를 들어 `board`는 `common-code`, `file`, `editor`를 가져옵니다. 공통코드와 첨부파일에 모두 필요한 `audit` → `menu` → `admin-ui`는 한 번씩 포함됩니다. 게시판에 앱 내 알림까지 필요하면 `notification`을 선택하세요.
-- **로그인 화면이 필요한지 확인하세요.** `website`에는 `login-ui`가 포함됩니다. `admin-ui`나 `board`만 고르면 로그인 화면은 생기지 않습니다. 자체 로그인 화면이 없다면 `login-ui`를 함께 선택하세요.
-- **새 프로젝트에서 예전 구성을 유지하려면** 조직이나 조회 범위에 일정·위젯·메시지·게시판이 필요할 때 `organization,calendar` 또는 `data-scope,calendar`를 선택하세요. 계정별 언어 설정까지 사용하려면 `i18n,preference`를 선택합니다. `approval`, `messaging`, `help`는 기존 연동이 자동으로 포함됩니다.
-- **전체 기능을 시험하려면** `--modules "help,website,file-s3,utils,crud" --log-store file`을 사용하세요. 선행 업무 모듈은 자동으로 포함됩니다.
+새 프로젝트에서는 사용할 업무 모듈을 직접 고르세요. **자동 포함** 열에는 각 모듈이 직접 요구하는 기능을 표시합니다. 예를 들어 `notification`은 공통코드·첨부파일·편집기를 추가합니다. 게시글이나 댓글에 대한 알림이 필요하면 `board,notification`을 선택합니다. 공통으로 필요한 회원·메뉴 관리는 한 번만 생성됩니다.
+
+`website`와 `crud`에는 로그인 화면이 포함됩니다. 다른 예제에서 구름몽글 로그인 화면을 사용하려면 아래 조합에 `login-ui`를 추가하세요.
+
+| 원하는 연동 | 함께 고를 모듈 |
+| --- | --- |
+| 부서별 게시판과 일정, 대시보드에서 알림 확인 | `organization,board,calendar,dashboard`. 역할별 조회 범위도 설정하려면 `organization` 대신 `data-scope`를 고릅니다. |
+| 결재 기한과 승인된 휴가를 캘린더에 표시 | `approval,calendar`. 결재 후속 업무와 마감 일정까지 관리하려면 `task,calendar`를 고릅니다. |
+| 업무·배치·리포트를 통합검색하고 위젯 표시 | `report,search,dashboard`. `report`가 `scheduler`, `task`, `board`를 포함합니다. |
+| 계정별 표시 언어와 업무별 기본값 | `i18n,preference`로 언어를 저장합니다. 업무별 기본값은 해당 업무와 `system-config`를 추가합니다. 예를 들어 검색 정렬은 `preference,search,system-config`입니다. |
+| 도움말 센터에서 문서 즐겨찾기와 최근 발행 위젯 사용 | `help,preference,search,dashboard`. 문서 즐겨찾기는 통합검색 권한과 검색 대상 설정을 따릅니다. |
+| 문서 메일 발송과 리포트 정기 발송 | `document,messaging,report`. 문서만 작성·출력한다면 `document`로 충분합니다. |
+| 외부 API 연계와 관리 화면에서의 정책 변경 | `integration,system-config`. 예약 실행에는 자동으로 포함되는 `scheduler`를 사용합니다. |
+
+**전체 업무 기능을 시험할 때** 아래 명령은 36개 선택 모듈과 파일 방식 요청 로그를 포함합니다. 파일 저장소와 외부 발송 등을 실제로 사용하기 전에는 [별도 설정](#선택-후-별도-준비가-필요한-기능)을 확인하세요.
+
+```powershell
+.\starter.cmd --name full-portal --package kr.example.full --modules "calendar,crud,dashboard,document,file-s3,help,integration,messaging,preference,report,search,system-config,utils,website" --log-store file --output "C:\work"
+```
+
+기존 앱에 `--add` 또는 `--upgrade`를 적용하면 이전에 자동 포함되었던 모듈이 선택 기능으로 바뀌어도 유지됩니다. [기존 앱에 모듈 추가하기](#기존-앱에-모듈-추가하기)에서 먼저 변경 목록을 확인하세요.
 
 ## DB와 요청 로그 고르기
 
@@ -284,7 +305,7 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 
 | ID | Eclipse 선택 항목 | 제공 기능과 화면 | 자동 포함 |
 | --- | --- | --- | --- |
-| `security` | 로그인 및 권한 관리 | Spring Security 세션 로그인, 역할과 업무 권한 검사. MyBatis와 함께 쓰면 DB 회원 API | `api` |
+| `security` | 로그인 및 권한 관리 | Spring Security 세션 로그인, 역할과 업무 권한 검사. MyBatis와 함께 쓰면 DB 회원 API | `core-security` |
 | `login-ui` | 로그인 화면 | 로그인·로그아웃, `/login.html` | `security`, `thymeleaf`, `style`, `javascript` |
 | `admin-ui` | 관리자용 회원·권한 관리 화면 | 회원 검색·등록·수정과 역할 부여, `/admin/index.html` | `security`, `mybatis`, `thymeleaf`, `grid` |
 | `menu` | 메뉴 관리 | 메뉴 트리와 역할별 노출·접근·기능 권한, `/admin/menus.html`과 `/menus.html` | `admin-ui` |
@@ -298,29 +319,29 @@ DB를 직접 지정하면 `mybatis`와 해당 JDBC 드라이버가 들어갑니�
 | `file` | 공통 파일 및 첨부파일 관리 | 자료실, 임시 업로드·문서 연결, 미리보기와 ZIP, 로컬·NAS 저장, `/files.html` | `audit` |
 | `file-s3` | S3 호환 파일 저장소 | 첨부파일을 Amazon S3 또는 호환 버킷에 보관 | `file` |
 | `board` | 공통 게시판 및 공지사항 관리 | 비밀글·댓글·첨부·상단 고정·예약 게시, `/board.html`과 `/notices.html` | `common-code`, `file`, `editor` |
-| `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 게시판 알림, `/messages.html` | `board`, `editor` |
-| `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치와 역할별 노출, `/dashboard.html`과 `/widgets.html` | `notification`, `editor` |
-| `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `dashboard`, `editor` |
+| `notification` | 공통 알림 및 메시지 관리 | 앱 내 알림함, 개인·단체·예약 메시지와 선택한 게시판의 알림, `/messages.html` | `common-code`, `file`, `editor` |
+| `dashboard` | 공통 대시보드 및 위젯 관리 | 개인별 위젯 배치, 역할별 노출과 선택한 업무의 위젯, `/dashboard.html`과 `/widgets.html` | `common-code`, `file`, `editor` |
+| `calendar` | 공통 일정 및 캘린더 관리 | 월·주·목록 보기, 초대·공유·첨부와 일정 알림, `/calendar.html` | `notification`, `editor` |
 | `organization` | 공통 조직 및 부서 관리 | 회사·사업장·부서·팀, 주 소속·겸직, 부서 자료실과 선택한 업무의 부서별 공유, `/organization.html` | `common-code`, `file` |
 | `data-scope` | 공통 데이터 접근 권한 및 조회 범위 관리 | 본인·부서·하위 부서·전체 조회 범위, 역할 정책과 회원 예외, `/data-scope.html` | `organization` |
-| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `calendar`, `editor` |
+| `approval` | 공통 전자결재 및 승인 관리 | 결재선, 기안·회수·승인·반려·재기안, 순차·병렬 결재와 대결, `/approval.html` | `data-scope`, `notification`, `editor` |
 | `task` | 공통 업무 및 할 일 관리 | 개인·부서 업무 배정, 하위 업무·체크리스트·칸반, 결재 후속 업무, `/tasks.html` | `approval`, `editor` |
-| `search` | 공통 통합검색 관리 | 원문 접근 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `task` |
+| `search` | 공통 통합검색 관리 | 설치한 업무의 원문 권한을 적용한 검색, 대상 관리와 검색 조건 저장, `/search.html` | `data-scope` |
 
 ### 운영과 외부 연동
 
 | ID | Eclipse 선택 항목 | 제공 기능과 화면 | 자동 포함 |
 | --- | --- | --- | --- |
-| `scheduler` | 공통 배치 및 스케줄 관리 | 즉시·예약 실행, 처리 건수·이력, 재시도와 장시간 실행 알림, `/scheduler.html` | `search` |
-| `report` | 공통 통계 및 리포트 관리 | 업무·결재 통계, 기간·부서별 차트, 엑셀·PDF와 정기 리포트, `/reports.html` | `scheduler` |
-| `system-config` | 공통 시스템 환경설정 관리 | 전체·부서·개인 설정, 정책 변경 결재, 예약 적용과 복원, `/system-config.html` | `report` |
+| `scheduler` | 공통 배치 및 스케줄 관리 | 즉시·예약 실행, 처리 건수·이력, 재시도와 장시간 실행 알림, `/scheduler.html` | `approval` |
+| `report` | 공통 통계 및 리포트 관리 | 업무·결재·게시판·배치 통계, 기간·부서별 차트, 엑셀·PDF와 정기 리포트, `/reports.html` | `scheduler`, `task`, `board` |
+| `system-config` | 공통 시스템 환경설정 관리 | 전체·부서·개인 설정, 정책 변경 결재, 예약 적용과 복원, `/system-config.html` | `scheduler` |
 | `mail` | SMTP 메일 발송 | 텍스트·HTML과 첨부파일을 수신자 한 명에게 직접 발송 | — |
-| `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `system-config`, `mail` |
-| `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `messaging`, `editor` |
-| `integration` | 공통 API 및 외부 시스템 연계 관리 | 외부 API 호출, 송수신 웹훅, 정기 연계와 재처리, `/integrations.html` | `document` |
-| `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `integration` |
+| `messaging` | 공통 메일 및 외부 메시지 발송 관리 | 메일·문자·알림톡, 수신 설정, 양식·예약·정기 발송과 실패 재처리, `/messaging.html` | `scheduler`, `mail` |
+| `document` | 공통 양식 및 문서 출력 관리 | 문서 작성·발급·버전 비교, PDF·Word·엑셀·인쇄, 공유와 열람 이력, `/documents.html` | `approval`, `editor` |
+| `integration` | 공통 API 및 외부 시스템 연계 관리 | 외부 API 호출, 송수신 웹훅, 정기 연계와 재처리, `/integrations.html` | `scheduler` |
+| `preference` | 공통 사용자 개인설정 및 즐겨찾기 관리 | 시작 메뉴, 화면 기본값, 즐겨찾기 폴더와 최근 메뉴, `/preferences.html` | `menu` |
 | `i18n` | 공통 다국어 및 메시지 관리 | 한국어·영어 사전, 브라우저별 언어, 화면·메뉴·오류 문구 번역과 누락 점검, `/i18n.html` | `menu` |
-| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `preference`, `editor` |
+| `help` | 공통 도움말 및 사용자 매뉴얼 관리 | 화면별 도움말, 매뉴얼·가이드·FAQ 검색과 다국어 발행, `/help.html`과 `/help-admin.html` | `i18n`, `common-code`, `editor` |
 
 ### 선택 후 별도 준비가 필요한 기능
 
@@ -383,7 +404,7 @@ Set-Location 'D:\GM'
 
 ## 로그인과 포털 실행하기
 
-처음부터 도움말과 로그인 화면이 있는 포털을 만들려면 설치 폴더에서 아래 명령을 실행하세요. 앞에서 `team-board`를 만들었다면 생성 단계는 건너뛰고 아래 실행 명령에서 `work-portal`을 `team-board`로 바꾸세요. 먼저 실행한 서버는 종료합니다.
+처음부터 도움말과 로그인 화면이 있는 포털을 만들려면 설치 폴더에서 아래 명령을 실행하세요. 도움말 원문 즐겨찾기도 필요하면 모듈 값을 `help,preference,search,login-ui`로 바꾸세요. 앞에서 `team-board`를 만들었다면 생성 단계는 건너뛰고 아래 실행 명령에서 `work-portal`을 `team-board`로 바꾸세요. 먼저 실행한 서버는 종료합니다.
 
 ```powershell
 .\starter.cmd --name work-portal --package kr.example.portal --modules "help,login-ui" --db h2 --output "C:\work"
