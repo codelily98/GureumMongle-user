@@ -100,6 +100,8 @@ $hash = Read-Host '별도로 받은 ZIP의 SHA-256'
 
 `ops/Test-AppDeployment.ps1`에 배포 전에는 `-Phase Before`, 배포 후에는 `-Phase After`와 `-BaseUrl`을 지정하세요. 두 단계 모두 현재·이전 배포본의 SHA-256과 롤백 준비 상태를 확인합니다. 배포 후에는 `monitoring`의 생존·준비 상태 또는 `-CheckPath`로 지정한 공개 경로의 HTTP 응답도 보고서에 기록합니다. 판정이 `PASS`일 때만 다음 작업으로 넘어가려면 `-Strict`를 사용하고 종료 코드가 0인지 확인하세요.
 
+같은 운영 환경의 배포·롤백·점검 JSON과 운영 모니터링 화면에서 저장한 보고서를 `releases/reports` 폴더에 모으세요. 앱 폴더에서 `.\ops\Get-AppHistory.ps1 -Path .\releases\reports -Report .\releases\history.md`를 실행하면 배포 검사와 장애·복구 기록을 시간순으로 확인할 수 있습니다. 기간과 버전별 조회는 앱의 `ops/APP-RELEASE.md`를 참고하세요.
+
 ## Eclipse에서 오프라인 빌드하기
 
 프로젝트를 우클릭해 **Run As → Maven clean + build**를 선택하면 Eclipse의 Maven이 `clean verify`를 오프라인으로 실행합니다. 별도 스크립트가 필요 없습니다. 정리만 하려면 **Maven clean**, 다른 목표를 지정하려면 **Maven build…**를 사용하세요.
